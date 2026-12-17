@@ -159,8 +159,9 @@
         var p = parseKey(k);
         html +=
           '<li class="cart-line" data-key="' + k + '">' +
-          '<div class="cl-txt"><span class="cl-name">' + p.item.name + '</span>' +
-          '<span class="cl-meta">' + (p.label ? p.label + ' · ' : '') + p.price + ' ج.م' + '</span></div>' +
+          '<div class="cl-txt"><span class="cl-name">' + p.item.name +
+          (p.label ? ' <em class="cl-var">' + p.label + '</em>' : '') + '</span>' +
+          '<span class="cl-meta">' + p.price + ' ج.م' + (p.item.note ? ' · ' + p.item.note : '') + '</span></div>' +
           '<div class="stepper cl-step">' +
           '<button class="st-btn" type="button" data-kinc="' + k + '" aria-label="زود كمية ' + lineLabel(p.id, p.label) + '">+</button>' +
           '<span class="st-qty">' + state[k] + '</span>' +

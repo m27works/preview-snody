@@ -527,3 +527,10 @@ body.pv-open .pv{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
 
 /* ---------- chips bar must be opaque ---------- */
 .chips{background:var(--cream);border-bottom:1px solid var(--line)}
+
+/* ---------- cart line variant tag ---------- */
+.cl-var{
+  font-style:normal;font-size:11.5px;font-weight:600;color:var(--gold-dark);
+  background:rgba(192,138,70,.15);border-radius:6px;padding:1px 6px;
+  margin-inline-start:5px;white-space:nowrap;
+}
