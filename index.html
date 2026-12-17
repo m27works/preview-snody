@@ -7,11 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#3A2417">
 <title>SNODY Bakery &amp; Confections — حلويات إسكندرية (معاينة غير رسمية)</title>
-<meta name="description" content="معاينة غير رسمية لصفحة SNODY Bakery &amp; Confections — سابليه وبتي فور، سابليه بونبون، تشيز كيك، بومبلوني ودوناتس. إسكندرية.">
+<meta name="description" content="معاينة غير رسمية لصفحة SNODY Bakery &amp; Confections — سابليه وبتي فور، بونبون، تشيز كيك، بومبلوني ودوناتس، بوكسات هدايا وطلبات مناسبات. إسكندرية.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A2417'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23E4BE86' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Lalezar&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A2417'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23E4BE86' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,8 +32,13 @@
         <a href="#cat-2">سابليه بونبون</a>
         <a href="#cat-3">تشيز كيك كريمي</a>
         <a href="#cat-4">بومبلوني ودوناتس</a>
+        <a href="#cat-5">بوكسات هدايا</a>
+        <a href="#cat-6">طلبات المناسبات</a>
     </nav>
-    <a class="btn btn-solid head-cta" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%20Bakery%20%26%20Confections" target="_blank" rel="noopener">اطلب على واتساب</a>
+    <button class="cart-btn" type="button" id="cartBtn" aria-label="افتح سلة الطلب">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h-2a1 1 0 0 0 0 2h1.2l2.1 8.4A3 3 0 0 0 11.2 16h7.3a3 3 0 0 0 2.9-2.3l1.4-5.4a1 1 0 0 0-1-1.3H8.3L7.9 5.6A2 2 0 0 0 7 4Zm1.9 6h11.3l-1.1 4.2a1 1 0 0 1-1 .8h-7.3a1 1 0 0 1-1-.7L8.9 10ZM10 18a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 10 18Zm8 0a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 18 18Z"/></svg>
+      <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+    </button>
   </div>
 </header>
 
@@ -41,7 +46,7 @@
 
   <section class="hero">
     <div class="hero-media">
-      <img src="assets/hero.webp" alt="قطع تشيز كيك كريمي من SNODY" fetchpriority="high" decoding="async" width="1000" height="1250">
+      <img src="assets/hero.webp" alt="تشكيلة حلويات SNODY" fetchpriority="high" decoding="async" width="1000" height="1250">
     </div>
     <div class="wrap hero-inner">
       <span class="kicker"><span class="dot"></span>إسكندرية · حلويات طازة</span>
@@ -51,15 +56,12 @@
       </h1>
       <p class="hero-line">سابليه وبتي فور، سابليه بونبون، تشيز كيك كريمي، وبومبلوني طازة — كل قطعة معمولة بعناية وكل تفصيلة ليها طعمها.</p>
       <div class="hero-actions">
-        <a class="btn btn-solid" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%20Bakery%20%26%20Confections" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-          اطلب على واتساب
-        </a>
-        <a class="btn btn-ghost" href="#cat-1">شوف التشكيلة</a>
+        <a class="btn btn-solid" href="#menu">شوف التشكيلة واطلب</a>
+        <a class="btn btn-ghost" href="#how">إزاي الطلب؟</a>
       </div>
       <ul class="hero-facts">
-        <li>٤ أقسام · ٢١ صنف</li>
-        <li>الطلب على واتساب في دقيقة</li>
+        <li>ستة أقسام · ثلاثين صنف</li>
+        <li>سلّة واحدة والطلب مرة واحدة</li>
         <li>إسكندرية</li>
       </ul>
     </div>
@@ -75,85 +77,114 @@
   <section class="menu" id="menu">
     <div class="wrap menu-head reveal">
       <span class="eyebrow">التشكيلة</span>
-      <h2 class="sec-title">اختار من أربع تشكيلات</h2>
-      <p class="sec-lead">كل صنف جنبه السعر، وجنبه زرار يفتح واتساب برسالة فيها اسم الصنف — من غير مكالمة ولا انتظار.</p>
+      <h2 class="sec-title">اختار وحط في السلة</h2>
+      <p class="sec-lead">اضغط «أضف» على أي صنف، والسلة بتفضل محفوظة لو قفلت الصفحة. لما تخلص، اعرض الطلب كله في رسالة واحدة.</p>
       <p class="price-note">الأسعار تقريبية للعرض وليست أسعار المتجر.</p>
     </div>
 
+    <nav class="chips" aria-label="أقسام التشكيلة">
+    <a class="chip" href="#cat-1"><span>سابليه وبتي فور</span><b>5</b></a>
+    <a class="chip" href="#cat-2"><span>سابليه بونبون</span><b>4</b></a>
+    <a class="chip" href="#cat-3"><span>تشيز كيك كريمي</span><b>6</b></a>
+    <a class="chip" href="#cat-4"><span>بومبلوني ودوناتس</span><b>6</b></a>
+    <a class="chip" href="#cat-5"><span>بوكسات هدايا</span><b>4</b></a>
+    <a class="chip" href="#cat-6"><span>طلبات المناسبات</span><b>5</b></a>
+    </nav>
+
     <article class="cat reveal" id="cat-1">
       <div class="cat-media">
-        <img src="assets/sab-petit-four.webp" alt="علبة سابليه وبتي فور مشكلة من SNODY" loading="lazy" decoding="async" width="820" height="1025">
+        <img src="assets/sab-petit-four.webp" alt="علبة سابليه وبتي فور مشكلة" loading="lazy" decoding="async" width="820" height="1025">
         <span class="cat-num">٠١</span>
       </div>
       <div class="cat-body">
-        <h2 class="cat-title">سابليه وبتي فور<em>Sabl&eacute; &amp; Petit Four</em></h2>
+        <h2 class="cat-title">سابليه وبتي فور<span class="cat-count">5 أصناف</span><em>Sabl&eacute; &amp; Petit Four</em></h2>
         <p class="cat-lead">تشكيلة سابليه وبتي فور بالسمن الطبيعي، بتتقدم بالكيلو وبتتظبط في علب للتقديم أو الهدايا.</p>
         <ul class="items">
-        <li class="item">
+        <li class="item" data-id="s1-1" data-name="سابليه مشكل" data-note="بالكيلو" data-price="480">
           <div class="item-txt">
             <span class="item-name">سابليه مشكل</span>
             <span class="item-note">بالكيلو</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>480</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%B3%D8%A7%D8%A8%D9%84%D9%8A%D9%87%20%D9%85%D8%B4%D9%83%D9%84%20%28%D8%A8%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88%29%20%E2%80%94%20480%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب سابليه مشكل على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s1-1">480</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s1-1">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s1-1" aria-label="زود كمية سابليه مشكل">+</button>
+              <span class="st-qty" data-qty="s1-1">0</span>
+              <button class="st-btn" type="button" data-dec="s1-1" aria-label="قلل كمية سابليه مشكل">−</button>
+            </div>
+          </div>
+          <div class="item-variants" role="group" aria-label="حجم سابليه مشكل"><button class="vchip" type="button" data-var="s1-1|نص كيلو" data-vprice="240">نص كيلو</button><button class="vchip is-on" type="button" data-var="s1-1|كيلو" data-vprice="480">كيلو</button></div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s1-2" data-name="بتي فور مشكل" data-note="بالكيلو" data-price="520">
           <div class="item-txt">
             <span class="item-name">بتي فور مشكل</span>
             <span class="item-note">بالكيلو</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>520</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%A8%D8%AA%D9%8A%20%D9%81%D9%88%D8%B1%20%D9%85%D8%B4%D9%83%D9%84%20%28%D8%A8%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88%29%20%E2%80%94%20520%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب بتي فور مشكل على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s1-2">520</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s1-2">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s1-2" aria-label="زود كمية بتي فور مشكل">+</button>
+              <span class="st-qty" data-qty="s1-2">0</span>
+              <button class="st-btn" type="button" data-dec="s1-2" aria-label="قلل كمية بتي فور مشكل">−</button>
+            </div>
+          </div>
+          <div class="item-variants" role="group" aria-label="حجم بتي فور مشكل"><button class="vchip" type="button" data-var="s1-2|نص كيلو" data-vprice="260">نص كيلو</button><button class="vchip is-on" type="button" data-var="s1-2|كيلو" data-vprice="520">كيلو</button></div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s1-3" data-name="بتي فور بالمكسرات" data-note="بالكيلو" data-price="560">
           <div class="item-txt">
             <span class="item-name">بتي فور بالمكسرات</span>
             <span class="item-note">بالكيلو</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>560</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%A8%D8%AA%D9%8A%20%D9%81%D9%88%D8%B1%20%D8%A8%D8%A7%D9%84%D9%85%D9%83%D8%B3%D8%B1%D8%A7%D8%AA%20%28%D8%A8%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88%29%20%E2%80%94%20560%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب بتي فور بالمكسرات على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s1-3">560</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s1-3">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s1-3" aria-label="زود كمية بتي فور بالمكسرات">+</button>
+              <span class="st-qty" data-qty="s1-3">0</span>
+              <button class="st-btn" type="button" data-dec="s1-3" aria-label="قلل كمية بتي فور بالمكسرات">−</button>
+            </div>
+          </div>
+          <div class="item-variants" role="group" aria-label="حجم بتي فور بالمكسرات"><button class="vchip" type="button" data-var="s1-3|نص كيلو" data-vprice="280">نص كيلو</button><button class="vchip is-on" type="button" data-var="s1-3|كيلو" data-vprice="560">كيلو</button></div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s1-4" data-name="سابليه بالتمر" data-note="بالكيلو" data-price="520">
           <div class="item-txt">
             <span class="item-name">سابليه بالتمر</span>
             <span class="item-note">بالكيلو</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>520</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%B3%D8%A7%D8%A8%D9%84%D9%8A%D9%87%20%D8%A8%D8%A7%D9%84%D8%AA%D9%85%D8%B1%20%28%D8%A8%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88%29%20%E2%80%94%20520%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب سابليه بالتمر على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s1-4">520</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s1-4">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s1-4" aria-label="زود كمية سابليه بالتمر">+</button>
+              <span class="st-qty" data-qty="s1-4">0</span>
+              <button class="st-btn" type="button" data-dec="s1-4" aria-label="قلل كمية سابليه بالتمر">−</button>
+            </div>
+          </div>
+          <div class="item-variants" role="group" aria-label="حجم سابليه بالتمر"><button class="vchip" type="button" data-var="s1-4|نص كيلو" data-vprice="260">نص كيلو</button><button class="vchip is-on" type="button" data-var="s1-4|كيلو" data-vprice="520">كيلو</button></div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s1-5" data-name="علبة نص كيلو مشكلة" data-note="علبة" data-price="280">
           <div class="item-txt">
             <span class="item-name">علبة نص كيلو مشكلة</span>
             <span class="item-note">علبة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>280</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%B9%D9%84%D8%A8%D8%A9%20%D9%86%D8%B5%20%D9%83%D9%8A%D9%84%D9%88%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%28%D8%B9%D9%84%D8%A8%D8%A9%29%20%E2%80%94%20280%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب علبة نص كيلو مشكلة على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s1-5">280</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s1-5">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s1-5" aria-label="زود كمية علبة نص كيلو مشكلة">+</button>
+              <span class="st-qty" data-qty="s1-5">0</span>
+              <button class="st-btn" type="button" data-dec="s1-5" aria-label="قلل كمية علبة نص كيلو مشكلة">−</button>
+            </div>
+          </div>
         </li>
         </ul>
-        <a class="btn btn-solid" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%82%D8%B3%D9%85%20%D8%B3%D8%A7%D8%A8%D9%84%D9%8A%D9%87%20%D9%88%D8%A8%D8%AA%D9%8A%20%D9%81%D9%88%D8%B1%20%D9%81%D9%8A%20SNODY" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-          اطلب قسم سابليه وبتي فور على واتساب
-        </a>
       </div>
     </article>
     <article class="cat reveal is-flipped" id="cat-2">
@@ -162,62 +193,76 @@
         <span class="cat-num">٠٢</span>
       </div>
       <div class="cat-body">
-        <h2 class="cat-title">سابليه بونبون<em>Sabl&eacute; Bonbon</em></h2>
+        <h2 class="cat-title">سابليه بونبون<span class="cat-count">4 أصناف</span><em>Sabl&eacute; Bonbon</em></h2>
         <p class="cat-lead">كرات سابليه محشية شوكولاتة ومكسرات، حجم صغير وطعم غني — بالكيلو أو في علبة هدية.</p>
         <ul class="items">
-        <li class="item">
+        <li class="item" data-id="s2-1" data-name="سابليه بونبون شوكولاتة" data-note="بالكيلو" data-price="620">
           <div class="item-txt">
             <span class="item-name">سابليه بونبون شوكولاتة</span>
             <span class="item-note">بالكيلو</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>620</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%B3%D8%A7%D8%A8%D9%84%D9%8A%D9%87%20%D8%A8%D9%88%D9%86%D8%A8%D9%88%D9%86%20%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9%20%28%D8%A8%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88%29%20%E2%80%94%20620%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب سابليه بونبون شوكولاتة على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s2-1">620</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s2-1">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s2-1" aria-label="زود كمية سابليه بونبون شوكولاتة">+</button>
+              <span class="st-qty" data-qty="s2-1">0</span>
+              <button class="st-btn" type="button" data-dec="s2-1" aria-label="قلل كمية سابليه بونبون شوكولاتة">−</button>
+            </div>
+          </div>
+          <div class="item-variants" role="group" aria-label="حجم سابليه بونبون شوكولاتة"><button class="vchip" type="button" data-var="s2-1|نص كيلو" data-vprice="310">نص كيلو</button><button class="vchip is-on" type="button" data-var="s2-1|كيلو" data-vprice="620">كيلو</button></div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s2-2" data-name="سابليه بونبون مكسرات" data-note="بالكيلو" data-price="680">
           <div class="item-txt">
             <span class="item-name">سابليه بونبون مكسرات</span>
             <span class="item-note">بالكيلو</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>680</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%B3%D8%A7%D8%A8%D9%84%D9%8A%D9%87%20%D8%A8%D9%88%D9%86%D8%A8%D9%88%D9%86%20%D9%85%D9%83%D8%B3%D8%B1%D8%A7%D8%AA%20%28%D8%A8%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88%29%20%E2%80%94%20680%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب سابليه بونبون مكسرات على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s2-2">680</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s2-2">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s2-2" aria-label="زود كمية سابليه بونبون مكسرات">+</button>
+              <span class="st-qty" data-qty="s2-2">0</span>
+              <button class="st-btn" type="button" data-dec="s2-2" aria-label="قلل كمية سابليه بونبون مكسرات">−</button>
+            </div>
+          </div>
+          <div class="item-variants" role="group" aria-label="حجم سابليه بونبون مكسرات"><button class="vchip" type="button" data-var="s2-2|نص كيلو" data-vprice="340">نص كيلو</button><button class="vchip is-on" type="button" data-var="s2-2|كيلو" data-vprice="680">كيلو</button></div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s2-3" data-name="نص كيلو مشكل" data-note="علبة" data-price="330">
           <div class="item-txt">
             <span class="item-name">نص كيلو مشكل</span>
             <span class="item-note">علبة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>330</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D9%86%D8%B5%20%D9%83%D9%8A%D9%84%D9%88%20%D9%85%D8%B4%D9%83%D9%84%20%28%D8%B9%D9%84%D8%A8%D8%A9%29%20%E2%80%94%20330%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب نص كيلو مشكل على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s2-3">330</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s2-3">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s2-3" aria-label="زود كمية نص كيلو مشكل">+</button>
+              <span class="st-qty" data-qty="s2-3">0</span>
+              <button class="st-btn" type="button" data-dec="s2-3" aria-label="قلل كمية نص كيلو مشكل">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s2-4" data-name="علبة هدية 500 جم" data-note="علبة" data-price="360">
           <div class="item-txt">
-            <span class="item-name">علبة هدية ٥٠٠ جم</span>
+            <span class="item-name">علبة هدية 500 جم</span>
             <span class="item-note">علبة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>360</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%B9%D9%84%D8%A8%D8%A9%20%D9%87%D8%AF%D9%8A%D8%A9%20%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%85%20%28%D8%B9%D9%84%D8%A8%D8%A9%29%20%E2%80%94%20360%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب علبة هدية ٥٠٠ جم على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s2-4">360</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s2-4">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s2-4" aria-label="زود كمية علبة هدية 500 جم">+</button>
+              <span class="st-qty" data-qty="s2-4">0</span>
+              <button class="st-btn" type="button" data-dec="s2-4" aria-label="قلل كمية علبة هدية 500 جم">−</button>
+            </div>
+          </div>
         </li>
         </ul>
-        <a class="btn btn-solid" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%82%D8%B3%D9%85%20%D8%B3%D8%A7%D8%A8%D9%84%D9%8A%D9%87%20%D8%A8%D9%88%D9%86%D8%A8%D9%88%D9%86%20%D9%81%D9%8A%20SNODY" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-          اطلب قسم سابليه بونبون على واتساب
-        </a>
       </div>
     </article>
     <article class="cat reveal" id="cat-3">
@@ -226,86 +271,106 @@
         <span class="cat-num">٠٣</span>
       </div>
       <div class="cat-body">
-        <h2 class="cat-title">تشيز كيك كريمي<em>Creamy Cheesecake</em></h2>
+        <h2 class="cat-title">تشيز كيك كريمي<span class="cat-count">6 أصناف</span><em>Creamy Cheesecake</em></h2>
         <p class="cat-lead">قاعدة بسكويت وطبقة كريمي سميكة، بنكهات فواكه وبستاشيو ولوتس — تتقدم مقطعة وجاهزة.</p>
         <ul class="items">
-        <li class="item">
+        <li class="item" data-id="s3-1" data-name="قطعة بلاك بيري" data-note="قطعة" data-price="95">
           <div class="item-txt">
             <span class="item-name">قطعة بلاك بيري</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>95</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D9%82%D8%B7%D8%B9%D8%A9%20%D8%A8%D9%84%D8%A7%D9%83%20%D8%A8%D9%8A%D8%B1%D9%8A%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%2095%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب قطعة بلاك بيري على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s3-1">95</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s3-1">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s3-1" aria-label="زود كمية قطعة بلاك بيري">+</button>
+              <span class="st-qty" data-qty="s3-1">0</span>
+              <button class="st-btn" type="button" data-dec="s3-1" aria-label="قلل كمية قطعة بلاك بيري">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s3-2" data-name="قطعة مانجو" data-note="قطعة" data-price="95">
           <div class="item-txt">
             <span class="item-name">قطعة مانجو</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>95</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D9%82%D8%B7%D8%B9%D8%A9%20%D9%85%D8%A7%D9%86%D8%AC%D9%88%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%2095%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب قطعة مانجو على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s3-2">95</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s3-2">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s3-2" aria-label="زود كمية قطعة مانجو">+</button>
+              <span class="st-qty" data-qty="s3-2">0</span>
+              <button class="st-btn" type="button" data-dec="s3-2" aria-label="قلل كمية قطعة مانجو">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s3-3" data-name="قطعة بستاشيو" data-note="قطعة" data-price="110">
           <div class="item-txt">
             <span class="item-name">قطعة بستاشيو</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>110</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D9%82%D8%B7%D8%B9%D8%A9%20%D8%A8%D8%B3%D8%AA%D8%A7%D8%B4%D9%8A%D9%88%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%20110%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب قطعة بستاشيو على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s3-3">110</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s3-3">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s3-3" aria-label="زود كمية قطعة بستاشيو">+</button>
+              <span class="st-qty" data-qty="s3-3">0</span>
+              <button class="st-btn" type="button" data-dec="s3-3" aria-label="قلل كمية قطعة بستاشيو">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s3-4" data-name="قطعة لوتس" data-note="قطعة" data-price="100">
           <div class="item-txt">
             <span class="item-name">قطعة لوتس</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>100</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D9%82%D8%B7%D8%B9%D8%A9%20%D9%84%D9%88%D8%AA%D8%B3%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%20100%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب قطعة لوتس على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s3-4">100</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s3-4">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s3-4" aria-label="زود كمية قطعة لوتس">+</button>
+              <span class="st-qty" data-qty="s3-4">0</span>
+              <button class="st-btn" type="button" data-dec="s3-4" aria-label="قلل كمية قطعة لوتس">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s3-5" data-name="قطعة شوكولاتة" data-note="قطعة" data-price="100">
           <div class="item-txt">
             <span class="item-name">قطعة شوكولاتة</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>100</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D9%82%D8%B7%D8%B9%D8%A9%20%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%20100%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب قطعة شوكولاتة على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s3-5">100</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s3-5">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s3-5" aria-label="زود كمية قطعة شوكولاتة">+</button>
+              <span class="st-qty" data-qty="s3-5">0</span>
+              <button class="st-btn" type="button" data-dec="s3-5" aria-label="قلل كمية قطعة شوكولاتة">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s3-6" data-name="تشيز كيك كامل 24 سم" data-note="تورتة" data-price="780">
           <div class="item-txt">
-            <span class="item-name">تشيز كيك كامل ٢٤ سم</span>
+            <span class="item-name">تشيز كيك كامل 24 سم</span>
             <span class="item-note">تورتة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>780</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%AA%D8%B4%D9%8A%D8%B2%20%D9%83%D9%8A%D9%83%20%D9%83%D8%A7%D9%85%D9%84%20%D9%A2%D9%A4%20%D8%B3%D9%85%20%28%D8%AA%D9%88%D8%B1%D8%AA%D8%A9%29%20%E2%80%94%20780%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب تشيز كيك كامل ٢٤ سم على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s3-6">780</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s3-6">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s3-6" aria-label="زود كمية تشيز كيك كامل 24 سم">+</button>
+              <span class="st-qty" data-qty="s3-6">0</span>
+              <button class="st-btn" type="button" data-dec="s3-6" aria-label="قلل كمية تشيز كيك كامل 24 سم">−</button>
+            </div>
+          </div>
         </li>
         </ul>
-        <a class="btn btn-solid" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%82%D8%B3%D9%85%20%D8%AA%D8%B4%D9%8A%D8%B2%20%D9%83%D9%8A%D9%83%20%D9%83%D8%B1%D9%8A%D9%85%D9%8A%20%D9%81%D9%8A%20SNODY" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-          اطلب قسم تشيز كيك كريمي على واتساب
-        </a>
       </div>
     </article>
     <article class="cat reveal is-flipped" id="cat-4">
@@ -314,86 +379,274 @@
         <span class="cat-num">٠٤</span>
       </div>
       <div class="cat-body">
-        <h2 class="cat-title">بومبلوني ودوناتس<em>Fresh Bomboloni &amp; Donuts</em></h2>
+        <h2 class="cat-title">بومبلوني ودوناتس<span class="cat-count">6 أصناف</span><em>Fresh Bomboloni &amp; Donuts</em></h2>
         <p class="cat-lead">بومبلوني مقلي طازة محشي نوتيلا ولوتس وكاسترد، ودوناتس مغطاة — بتتعمل يوم بيوم.</p>
         <ul class="items">
-        <li class="item">
+        <li class="item" data-id="s4-1" data-name="بومبلوني نوتيلا" data-note="قطعة" data-price="55">
           <div class="item-txt">
             <span class="item-name">بومبلوني نوتيلا</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>55</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%A8%D9%88%D9%85%D8%A8%D9%84%D9%88%D9%86%D9%8A%20%D9%86%D9%88%D8%AA%D9%8A%D9%84%D8%A7%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%2055%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب بومبلوني نوتيلا على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s4-1">55</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s4-1">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s4-1" aria-label="زود كمية بومبلوني نوتيلا">+</button>
+              <span class="st-qty" data-qty="s4-1">0</span>
+              <button class="st-btn" type="button" data-dec="s4-1" aria-label="قلل كمية بومبلوني نوتيلا">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s4-2" data-name="بومبلوني لوتس" data-note="قطعة" data-price="55">
           <div class="item-txt">
             <span class="item-name">بومبلوني لوتس</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>55</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%A8%D9%88%D9%85%D8%A8%D9%84%D9%88%D9%86%D9%8A%20%D9%84%D9%88%D8%AA%D8%B3%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%2055%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب بومبلوني لوتس على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s4-2">55</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s4-2">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s4-2" aria-label="زود كمية بومبلوني لوتس">+</button>
+              <span class="st-qty" data-qty="s4-2">0</span>
+              <button class="st-btn" type="button" data-dec="s4-2" aria-label="قلل كمية بومبلوني لوتس">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s4-3" data-name="بومبلوني كاسترد" data-note="قطعة" data-price="50">
           <div class="item-txt">
             <span class="item-name">بومبلوني كاسترد</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>50</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%A8%D9%88%D9%85%D8%A8%D9%84%D9%88%D9%86%D9%8A%20%D9%83%D8%A7%D8%B3%D8%AA%D8%B1%D8%AF%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%2050%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب بومبلوني كاسترد على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s4-3">50</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s4-3">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s4-3" aria-label="زود كمية بومبلوني كاسترد">+</button>
+              <span class="st-qty" data-qty="s4-3">0</span>
+              <button class="st-btn" type="button" data-dec="s4-3" aria-label="قلل كمية بومبلوني كاسترد">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s4-4" data-name="دوناتس سكر" data-note="قطعة" data-price="40">
           <div class="item-txt">
             <span class="item-name">دوناتس سكر</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>40</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%AF%D9%88%D9%86%D8%A7%D8%AA%D8%B3%20%D8%B3%D9%83%D8%B1%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%2040%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب دوناتس سكر على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s4-4">40</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s4-4">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s4-4" aria-label="زود كمية دوناتس سكر">+</button>
+              <span class="st-qty" data-qty="s4-4">0</span>
+              <button class="st-btn" type="button" data-dec="s4-4" aria-label="قلل كمية دوناتس سكر">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s4-5" data-name="دوناتس شوكولاتة" data-note="قطعة" data-price="45">
           <div class="item-txt">
             <span class="item-name">دوناتس شوكولاتة</span>
             <span class="item-note">قطعة</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>45</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%AF%D9%88%D9%86%D8%A7%D8%AA%D8%B3%20%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9%20%28%D9%82%D8%B7%D8%B9%D8%A9%29%20%E2%80%94%2045%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب دوناتس شوكولاتة على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s4-5">45</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s4-5">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s4-5" aria-label="زود كمية دوناتس شوكولاتة">+</button>
+              <span class="st-qty" data-qty="s4-5">0</span>
+              <button class="st-btn" type="button" data-dec="s4-5" aria-label="قلل كمية دوناتس شوكولاتة">−</button>
+            </div>
+          </div>
         </li>
-        <li class="item">
+        <li class="item" data-id="s4-6" data-name="بوكس مشكل 6 قطع" data-note="بوكس" data-price="290">
           <div class="item-txt">
-            <span class="item-name">بوكس مشكل ٦ قطع</span>
+            <span class="item-name">بوكس مشكل 6 قطع</span>
             <span class="item-note">بوكس</span>
           </div>
           <span class="item-dots" aria-hidden="true"></span>
-          <span class="item-price"><b>290</b> <i>ج.م</i></span>
-          <a class="item-order" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%3A%20%D8%A8%D9%88%D9%83%D8%B3%20%D9%85%D8%B4%D9%83%D9%84%20%D9%A6%20%D9%82%D8%B7%D8%B9%20%28%D8%A8%D9%88%D9%83%D8%B3%29%20%E2%80%94%20290%20%D8%AC.%D9%85" target="_blank" rel="noopener" aria-label="اطلب بوكس مشكل ٦ قطع على واتساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-            <span>اطلب</span>
-          </a>
+          <span class="item-price"><b data-price-out="s4-6">290</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s4-6">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s4-6" aria-label="زود كمية بوكس مشكل 6 قطع">+</button>
+              <span class="st-qty" data-qty="s4-6">0</span>
+              <button class="st-btn" type="button" data-dec="s4-6" aria-label="قلل كمية بوكس مشكل 6 قطع">−</button>
+            </div>
+          </div>
         </li>
         </ul>
-        <a class="btn btn-solid" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%82%D8%B3%D9%85%20%D8%A8%D9%88%D9%85%D8%A8%D9%84%D9%88%D9%86%D9%8A%20%D9%88%D8%AF%D9%88%D9%86%D8%A7%D8%AA%D8%B3%20%D9%81%D9%8A%20SNODY" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-          اطلب قسم بومبلوني ودوناتس على واتساب
-        </a>
+      </div>
+    </article>
+    <article class="cat reveal" id="cat-5">
+      <div class="cat-media">
+        <img src="assets/giftbox.webp" alt="بوكس هدية سابليه وبتي فور بشريطة" loading="lazy" decoding="async" width="820" height="1025">
+        <span class="cat-num">٠٥</span>
+      </div>
+      <div class="cat-body">
+        <h2 class="cat-title">بوكسات هدايا<span class="cat-count">4 أصناف</span><em>Gift Boxes</em></h2>
+        <p class="cat-lead">علب جاهزة للتقديم والهدايا، مقسمة من جوه وكل قطعة في كيسها — تتطلب بالاسم والكمية.</p>
+        <ul class="items">
+        <li class="item" data-id="s5-1" data-name="بوكس هدية صغير 250 جم" data-note="بوكس" data-price="190">
+          <div class="item-txt">
+            <span class="item-name">بوكس هدية صغير 250 جم</span>
+            <span class="item-note">بوكس</span>
+          </div>
+          <span class="item-dots" aria-hidden="true"></span>
+          <span class="item-price"><b data-price-out="s5-1">190</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s5-1">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s5-1" aria-label="زود كمية بوكس هدية صغير 250 جم">+</button>
+              <span class="st-qty" data-qty="s5-1">0</span>
+              <button class="st-btn" type="button" data-dec="s5-1" aria-label="قلل كمية بوكس هدية صغير 250 جم">−</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="s5-2" data-name="بوكس سابليه وبتي فور 500 جم" data-note="بوكس" data-price="340">
+          <div class="item-txt">
+            <span class="item-name">بوكس سابليه وبتي فور 500 جم</span>
+            <span class="item-note">بوكس</span>
+          </div>
+          <span class="item-dots" aria-hidden="true"></span>
+          <span class="item-price"><b data-price-out="s5-2">340</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s5-2">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s5-2" aria-label="زود كمية بوكس سابليه وبتي فور 500 جم">+</button>
+              <span class="st-qty" data-qty="s5-2">0</span>
+              <button class="st-btn" type="button" data-dec="s5-2" aria-label="قلل كمية بوكس سابليه وبتي فور 500 جم">−</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="s5-3" data-name="بوكس بونبون هدية 500 جم" data-note="بوكس" data-price="380">
+          <div class="item-txt">
+            <span class="item-name">بوكس بونبون هدية 500 جم</span>
+            <span class="item-note">بوكس</span>
+          </div>
+          <span class="item-dots" aria-hidden="true"></span>
+          <span class="item-price"><b data-price-out="s5-3">380</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s5-3">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s5-3" aria-label="زود كمية بوكس بونبون هدية 500 جم">+</button>
+              <span class="st-qty" data-qty="s5-3">0</span>
+              <button class="st-btn" type="button" data-dec="s5-3" aria-label="قلل كمية بوكس بونبون هدية 500 جم">−</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="s5-4" data-name="بوكس مشكل كبير 1.5 كجم" data-note="بوكس" data-price="690">
+          <div class="item-txt">
+            <span class="item-name">بوكس مشكل كبير 1.5 كجم</span>
+            <span class="item-note">بوكس</span>
+          </div>
+          <span class="item-dots" aria-hidden="true"></span>
+          <span class="item-price"><b data-price-out="s5-4">690</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s5-4">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s5-4" aria-label="زود كمية بوكس مشكل كبير 1.5 كجم">+</button>
+              <span class="st-qty" data-qty="s5-4">0</span>
+              <button class="st-btn" type="button" data-dec="s5-4" aria-label="قلل كمية بوكس مشكل كبير 1.5 كجم">−</button>
+            </div>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </article>
+    <article class="cat reveal is-flipped" id="cat-6">
+      <div class="cat-media">
+        <img src="assets/occasions.webp" alt="تشيز كيك كامل وصينية بتي فور لطلب مناسبة" loading="lazy" decoding="async" width="820" height="1025">
+        <span class="cat-num">٠٦</span>
+      </div>
+      <div class="cat-body">
+        <h2 class="cat-title">طلبات المناسبات<span class="cat-count">5 أصناف</span><em>Occasions &amp; Trays</em></h2>
+        <p class="cat-lead">تورتات كاملة وصواني بالكيلو للأفراح والسبوع والعزومات — الموعد والكمية بيتفقوا عليه قبل الطلب.</p>
+        <ul class="items">
+        <li class="item" data-id="s6-1" data-name="تشيز كيك كامل 28 سم" data-note="تورتة" data-price="950">
+          <div class="item-txt">
+            <span class="item-name">تشيز كيك كامل 28 سم</span>
+            <span class="item-note">تورتة</span>
+          </div>
+          <span class="item-dots" aria-hidden="true"></span>
+          <span class="item-price"><b data-price-out="s6-1">950</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s6-1">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s6-1" aria-label="زود كمية تشيز كيك كامل 28 سم">+</button>
+              <span class="st-qty" data-qty="s6-1">0</span>
+              <button class="st-btn" type="button" data-dec="s6-1" aria-label="قلل كمية تشيز كيك كامل 28 سم">−</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="s6-2" data-name="تشيز كيك ميني 12 قطعة" data-note="علبة" data-price="620">
+          <div class="item-txt">
+            <span class="item-name">تشيز كيك ميني 12 قطعة</span>
+            <span class="item-note">علبة</span>
+          </div>
+          <span class="item-dots" aria-hidden="true"></span>
+          <span class="item-price"><b data-price-out="s6-2">620</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s6-2">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s6-2" aria-label="زود كمية تشيز كيك ميني 12 قطعة">+</button>
+              <span class="st-qty" data-qty="s6-2">0</span>
+              <button class="st-btn" type="button" data-dec="s6-2" aria-label="قلل كمية تشيز كيك ميني 12 قطعة">−</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="s6-3" data-name="صينية بتي فور 2 كجم" data-note="صينية" data-price="1040">
+          <div class="item-txt">
+            <span class="item-name">صينية بتي فور 2 كجم</span>
+            <span class="item-note">صينية</span>
+          </div>
+          <span class="item-dots" aria-hidden="true"></span>
+          <span class="item-price"><b data-price-out="s6-3">1040</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s6-3">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s6-3" aria-label="زود كمية صينية بتي فور 2 كجم">+</button>
+              <span class="st-qty" data-qty="s6-3">0</span>
+              <button class="st-btn" type="button" data-dec="s6-3" aria-label="قلل كمية صينية بتي فور 2 كجم">−</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="s6-4" data-name="صينية سابليه 2 كجم" data-note="صينية" data-price="960">
+          <div class="item-txt">
+            <span class="item-name">صينية سابليه 2 كجم</span>
+            <span class="item-note">صينية</span>
+          </div>
+          <span class="item-dots" aria-hidden="true"></span>
+          <span class="item-price"><b data-price-out="s6-4">960</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s6-4">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s6-4" aria-label="زود كمية صينية سابليه 2 كجم">+</button>
+              <span class="st-qty" data-qty="s6-4">0</span>
+              <button class="st-btn" type="button" data-dec="s6-4" aria-label="قلل كمية صينية سابليه 2 كجم">−</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="s6-5" data-name="صينية مشكلة 3 كجم" data-note="صينية" data-price="1650">
+          <div class="item-txt">
+            <span class="item-name">صينية مشكلة 3 كجم</span>
+            <span class="item-note">صينية</span>
+          </div>
+          <span class="item-dots" aria-hidden="true"></span>
+          <span class="item-price"><b data-price-out="s6-5">1650</b> <i>ج.م</i></span>
+          <div class="item-act">
+            <button class="add-btn" type="button" data-add="s6-5">أضف</button>
+            <div class="stepper" hidden>
+              <button class="st-btn" type="button" data-inc="s6-5" aria-label="زود كمية صينية مشكلة 3 كجم">+</button>
+              <span class="st-qty" data-qty="s6-5">0</span>
+              <button class="st-btn" type="button" data-dec="s6-5" aria-label="قلل كمية صينية مشكلة 3 كجم">−</button>
+            </div>
+          </div>
+        </li>
+        </ul>
       </div>
     </article>
   </section>
@@ -402,12 +655,12 @@
     <div class="wrap">
       <div class="how-head reveal">
         <span class="eyebrow">الطلب</span>
-        <h2 class="sec-title">اطلب في ٣ خطوات</h2>
+        <h2 class="sec-title">الطلب في ٣ خطوات</h2>
       </div>
       <ol class="steps">
-        <li class="reveal"><span class="step-n">١</span><h3>اختار الصنف</h3><p>اتفرج على التشكيلة والأسعار، واختار اللي يعجبك.</p></li>
-        <li class="reveal"><span class="step-n">٢</span><h3>دوس اطلب</h3><p>الزرار بيفتح واتساب برسالة جاهزة فيها اسم الصنف والسعر.</p></li>
-        <li class="reveal"><span class="step-n">٣</span><h3>أكد الطلب</h3><p>بترد عليك لتأكيد الكمية والوقت وطريقة الاستلام.</p></li>
+        <li class="reveal"><span class="step-n">١</span><h3>حط في السلة</h3><p>اختار الأصناف والكميات، والسلة بتتحفظ على جهازك.</p></li>
+        <li class="reveal"><span class="step-n">٢</span><h3>راجع الطلب</h3><p>السلة بتجمع الإجمالي التقديري لكل الأصناف.</p></li>
+        <li class="reveal"><span class="step-n">٣</span><h3>اعرض الرسالة</h3><p>الصفحة بتجهّز الطلب كله في رسالة واحدة جاهزة.</p></li>
       </ol>
     </div>
   </section>
@@ -420,21 +673,57 @@
       <div>
         <span class="foot-brand">SNODY Bakery &amp; Confections</span>
         <p>حلويات طازة — إسكندرية</p>
-        <p><a href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%20Bakery%20%26%20Confections" target="_blank" rel="noopener">واتساب الطلبات: 01278994320</a></p>
+        <p>سابليه · بتي فور · بونبون · تشيز كيك · بومبلوني</p>
+        <p class="foot-phone">واتساب الطلبات: <span class="phone-plain" dir="ltr">01278994320</span></p>
       </div>
       <div class="foot-note">
         <p><strong>الأسعار تقريبية للعرض وليست أسعار المتجر.</strong></p>
         <p>معاينة غير رسمية — صفحة تجريبية غير تابعة للمتجر.</p>
-        <p>الصور من صفحة المتجر العامة على فيسبوك.</p>
+        <p>الصور توضيحية لنوع المنتجات. الطلب في النسخة النهائية بيتبعت على واتساب المتجر.</p>
       </div>
     </div>
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/201278994320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20SNODY%20Bakery%20%26%20Confections" target="_blank" rel="noopener">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-  <span>اطلب على واتساب</span>
-</a>
+<button class="fab" type="button" id="fab" aria-label="افتح سلة الطلب">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h-2a1 1 0 0 0 0 2h1.2l2.1 8.4A3 3 0 0 0 11.2 16h7.3a3 3 0 0 0 2.9-2.3l1.4-5.4a1 1 0 0 0-1-1.3H8.3L7.9 5.6A2 2 0 0 0 7 4Zm1.9 6h11.3l-1.1 4.2a1 1 0 0 1-1 .8h-7.3a1 1 0 0 1-1-.7L8.9 10ZM10 18a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 10 18Zm8 0a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 18 18Z"/></svg>
+  <span class="fab-label" id="fabLabel">السلة فاضية</span>
+</button>
+
+<div class="cart-backdrop" id="cartBackdrop" hidden></div>
+
+<aside class="cart" id="cart" tabindex="-1" role="dialog" aria-modal="true" aria-label="سلة الطلب" aria-hidden="true">
+  <header class="cart-head">
+    <h2>سلة الطلب</h2>
+    <button class="cart-close" type="button" id="cartClose" aria-label="اقفل السلة">×</button>
+  </header>
+  <div class="cart-body" id="cartBody"></div>
+  <footer class="cart-foot">
+    <div class="cart-total">
+      <span>الإجمالي التقديري</span>
+      <span class="cart-total-num"><b id="cartTotal">0</b> <i>ج.م</i></span>
+    </div>
+    <p class="cart-note">الأسعار تقريبية للعرض وليست أسعار المتجر.</p>
+    <button class="btn btn-solid cart-order" type="button" id="cartPreview" disabled>اعرض الطلب</button>
+    <button class="cart-clear" type="button" id="cartClear">مسح السلة</button>
+  </footer>
+</aside>
+
+<div class="pv-backdrop" id="pvBackdrop" hidden></div>
+
+<div class="pv" id="pv" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pvTitle" aria-hidden="true">
+  <header class="pv-head">
+    <h2 id="pvTitle">معاينة الطلب</h2>
+    <button class="pv-close" type="button" id="pvClose" aria-label="اقفل المعاينة">×</button>
+  </header>
+  <div class="pv-body">
+    <div class="wa-bubble" id="pvBubble"></div>
+  </div>
+  <footer class="pv-foot">
+    <p class="pv-note">دي معاينة — الطلب مش بيتبعت لحد. في النسخة النهائية الرسالة بتروح لواتساب المتجر.</p>
+    <button class="btn btn-solid pv-copy" type="button" id="pvCopy">انسخ الرسالة</button>
+  </footer>
+</div>
 
 <script src="script.js" defer></script>
 </body>
