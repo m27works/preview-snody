@@ -6,8 +6,9 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#3A2417">
-<title>SNODY Bakery &amp; Confections — حلويات إسكندرية (معاينة غير رسمية)</title>
-<meta name="description" content="معاينة غير رسمية لصفحة SNODY Bakery &amp; Confections — سابليه وبتي فور، بونبون، تشيز كيك، بومبلوني ودوناتس، بوكسات هدايا وطلبات مناسبات. إسكندرية.">
+<script>document.documentElement.classList.add("js");</script>
+<title>SNODY Bakery &amp; Confections — حلويات إسكندرية</title>
+<meta name="description" content="SNODY Bakery &amp; Confections — سابليه وبتي فور، بونبون، تشيز كيك، بومبلوني ودوناتس، بوكسات هدايا وطلبات مناسبات. إسكندرية.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A2417'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23E4BE86' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +16,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="ribbon">معاينة غير رسمية — صفحة تجريبية غير تابعة للمتجر</div>
 
 <header class="site-head" id="head">
   <div class="wrap head-inner">
@@ -78,8 +77,7 @@
     <div class="wrap menu-head reveal">
       <span class="eyebrow">التشكيلة</span>
       <h2 class="sec-title">اختار وحط في السلة</h2>
-      <p class="sec-lead">اضغط «أضف» على أي صنف، والسلة بتفضل محفوظة لو قفلت الصفحة. لما تخلص، اعرض الطلب كله في رسالة واحدة.</p>
-      <p class="price-note">الأسعار تقريبية للعرض وليست أسعار المتجر.</p>
+      <p class="sec-lead">اضغط «أضف» على أي صنف، والسلة بتفضل محفوظة لو قفلت الصفحة. لما تخلص، ابعت الطلب كله في رسالة واحدة على واتساب.</p>
     </div>
 
     <nav class="chips" aria-label="أقسام التشكيلة">
@@ -660,7 +658,7 @@
       <ol class="steps">
         <li class="reveal"><span class="step-n">١</span><h3>حط في السلة</h3><p>اختار الأصناف والكميات، والسلة بتتحفظ على جهازك.</p></li>
         <li class="reveal"><span class="step-n">٢</span><h3>راجع الطلب</h3><p>السلة بتجمع الإجمالي التقديري لكل الأصناف.</p></li>
-        <li class="reveal"><span class="step-n">٣</span><h3>اعرض الرسالة</h3><p>الصفحة بتجهّز الطلب كله في رسالة واحدة جاهزة.</p></li>
+        <li class="reveal"><span class="step-n">٣</span><h3>ابعت الطلب</h3><p>زرار واحد يفتح واتساب والرسالة فيها الطلب كله جاهز.</p></li>
       </ol>
     </div>
   </section>
@@ -677,9 +675,7 @@
         <p class="foot-phone">واتساب الطلبات: <span class="phone-plain" dir="ltr">01278994320</span></p>
       </div>
       <div class="foot-note">
-        <p><strong>الأسعار تقريبية للعرض وليست أسعار المتجر.</strong></p>
-        <p>معاينة غير رسمية — صفحة تجريبية غير تابعة للمتجر.</p>
-        <p>الصور توضيحية لنوع المنتجات. الطلب في النسخة النهائية بيتبعت على واتساب المتجر.</p>
+        <p>الصور توضيحية لنوع المنتجات.</p>
       </div>
     </div>
   </div>
@@ -700,30 +696,13 @@
   <div class="cart-body" id="cartBody"></div>
   <footer class="cart-foot">
     <div class="cart-total">
-      <span>الإجمالي التقديري</span>
+      <span>الإجمالي</span>
       <span class="cart-total-num"><b id="cartTotal">0</b> <i>ج.م</i></span>
     </div>
-    <p class="cart-note">الأسعار تقريبية للعرض وليست أسعار المتجر.</p>
-    <button class="btn btn-solid cart-order" type="button" id="cartPreview" disabled>اعرض الطلب</button>
+    <a class="btn btn-solid cart-order" id="cartOrder" href="https://wa.me/?text=" target="_blank" rel="noopener">أرسل الطلب على واتساب</a>
     <button class="cart-clear" type="button" id="cartClear">مسح السلة</button>
   </footer>
 </aside>
-
-<div class="pv-backdrop" id="pvBackdrop" hidden></div>
-
-<div class="pv" id="pv" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pvTitle" aria-hidden="true">
-  <header class="pv-head">
-    <h2 id="pvTitle">معاينة الطلب</h2>
-    <button class="pv-close" type="button" id="pvClose" aria-label="اقفل المعاينة">×</button>
-  </header>
-  <div class="pv-body">
-    <div class="wa-bubble" id="pvBubble"></div>
-  </div>
-  <footer class="pv-foot">
-    <p class="pv-note">دي معاينة — الطلب مش بيتبعت لحد. في النسخة النهائية الرسالة بتروح لواتساب المتجر.</p>
-    <button class="btn btn-solid pv-copy" type="button" id="pvCopy">انسخ الرسالة</button>
-  </footer>
-</div>
 
 <script src="script.js" defer></script>
 </body>

@@ -1,11 +1,14 @@
-/* SNODY preview page — cart with size variants + in-page order preview.
-   Nothing here sends anything: the checkout renders the order as a
-   WhatsApp-ready message inside the page. */
+/* SNODY page — cart with size variants, and an order message sent through
+   WhatsApp's own "choose a chat" screen (no number is baked in, so nothing
+   ever goes to the store on its own). */
 (function () {
   'use strict';
 
   var KEY = 'snody-cart-v1';
   var MAX_QTY = 99;
+  var WA = 'https://wa.me/?text=';
+
+  /* ---------- catalog ---------- */
 
   var catalog = {};
   var order = [];
@@ -44,7 +47,9 @@
     var it = catalog[id];
     if (!it) { return null; }
     for (var v = 0; v < it.variants.length; v++) {
-      if (it.variants[v].label === label) { return { id: id, label: label, price: it.variants[v].price, item: it }; }
+      if (it.variants[v].label === label) {
+        return { id: id, label: label, price: it.variants[v].price, item: it };
+      }
     }
     return null;
   }
@@ -89,18 +94,25 @@
 
   function message() {
     var list = keys();
-    var out = ['طلب من صفحة SNODY (معاينة)', ''];
+    var out = ['طلب من صفحة SNODY', ''];
     list.forEach(function (k) {
       var p = parseKey(k);
-      out.push(state[k] + ' × ' + p.item.name + (p.label ? ' (' + p.label + ')' : '') + ' — ' + (p.price * state[k]) + ' ج.م');
+      out.push(state[k] + ' × ' + p.item.name + (p.label ? ' (' + p.label + ')' : '') +
+        ' — ' + (p.price * state[k]) + ' ج.م');
     });
     out.push('');
-    out.push('الإجمالي التقديري: ' + total() + ' ج.م');
-    out.push('الأسعار تقريبية للعرض وليست أسعار المتجر.');
+    out.push('الإجمالي: ' + total() + ' ج.م');
     return out.join('\n');
   }
 
+  function waHref() { return WA + encodeURIComponent(message()); }
+
   /* ---------- paint ---------- */
+
+  function unitsForItem(id) {
+    var it = catalog[id];
+    return it.variants.reduce(function (n, v) { return n + qtyFor(id, v.label); }, 0);
+  }
 
   function paintItems() {
     order.forEach(function (id) {
@@ -123,11 +135,6 @@
     });
   }
 
-  function unitsForItem(id) {
-    var it = catalog[id];
-    return it.variants.reduce(function (n, v) { return n + qtyFor(id, v.label); }, 0);
-  }
-
   function paintBadge() {
     var n = units();
     var c = document.getElementById('cartCount');
@@ -141,7 +148,7 @@
   function paintCart() {
     var body = document.getElementById('cartBody');
     var totalEl = document.getElementById('cartTotal');
-    var btn = document.getElementById('cartPreview');
+    var send = document.getElementById('cartOrder');
     var clear = document.getElementById('cartClear');
     if (!body) { return; }
 
@@ -175,7 +182,12 @@
     }
 
     if (totalEl) { totalEl.textContent = total(); }
-    if (btn) { btn.disabled = list.length === 0; }
+    if (send) {
+      var empty = list.length === 0;
+      send.setAttribute('aria-disabled', empty ? 'true' : 'false');
+      send.classList.toggle('is-disabled', empty);
+      send.setAttribute('href', empty ? '#' : waHref());
+    }
     if (clear) {
       clear.hidden = list.length === 0;
       clear.textContent = 'مسح السلة';
@@ -187,7 +199,6 @@
     paintItems();
     paintBadge();
     paintCart();
-    if (previewOpen()) { paintPreview(); }
   }
 
   /* ---------- cart drawer ---------- */
@@ -196,7 +207,6 @@
   var backdrop = document.getElementById('cartBackdrop');
 
   function cartOpen() { return document.body.classList.contains('cart-open'); }
-  function previewOpen() { return document.body.classList.contains('pv-open'); }
 
   function openCart() {
     if (!cartEl) { return; }
@@ -208,37 +218,11 @@
 
   function closeCart() {
     if (!cartEl) { return; }
-    document.body.classList.remove('cart-open');
-    if (!previewOpen()) { document.body.classList.remove('is-locked'); }
+    document.body.classList.remove('cart-open', 'is-locked');
     cartEl.setAttribute('aria-hidden', 'true');
     if (backdrop) { backdrop.hidden = true; }
     var b = document.getElementById('cartBtn');
     if (b) { b.focus({ preventScroll: true }); }
-  }
-
-  /* ---------- order preview ---------- */
-
-  var pvEl = document.getElementById('pv');
-  var pvBackdrop = document.getElementById('pvBackdrop');
-
-  function paintPreview() {
-    var bubble = document.getElementById('pvBubble');
-    if (bubble) { bubble.textContent = message(); }
-  }
-
-  function openPreview() {
-    if (!keys().length) { return; }
-    paintPreview();
-    document.body.classList.add('pv-open', 'is-locked');
-    if (pvEl) { pvEl.setAttribute('aria-hidden', 'false'); pvEl.focus({ preventScroll: true }); }
-    if (pvBackdrop) { pvBackdrop.hidden = false; }
-  }
-
-  function closePreview() {
-    document.body.classList.remove('pv-open');
-    if (!cartOpen()) { document.body.classList.remove('is-locked'); }
-    if (pvEl) { pvEl.setAttribute('aria-hidden', 'true'); }
-    if (pvBackdrop) { pvBackdrop.hidden = true; }
   }
 
   /* ---------- events ---------- */
@@ -273,10 +257,9 @@
     var inc = t.closest('[data-inc]');
     if (inc) {
       ev.preventDefault();
-      var iId = inc.getAttribute('data-inc');
-      var iIt = catalog[iId];
+      var iIt = catalog[inc.getAttribute('data-inc')];
       if (!iIt) { return; }
-      var iKey = keyOf(iId, current(iIt).label);
+      var iKey = keyOf(iIt.id, current(iIt).label);
       setQty(iKey, (state[iKey] || 0) + 1);
       return;
     }
@@ -284,10 +267,9 @@
     var dec = t.closest('[data-dec]');
     if (dec) {
       ev.preventDefault();
-      var dId = dec.getAttribute('data-dec');
-      var dIt = catalog[dId];
+      var dIt = catalog[dec.getAttribute('data-dec')];
       if (!dIt) { return; }
-      var dKey = keyOf(dId, current(dIt).label);
+      var dKey = keyOf(dIt.id, current(dIt).label);
       setQty(dKey, (state[dKey] || 0) - 1);
       return;
     }
@@ -312,12 +294,10 @@
     if (t.closest('#cartBtn') || t.closest('#fab')) { ev.preventDefault(); openCart(); return; }
     if (t.closest('#cartClose') || t.closest('#cartBackdrop')) { ev.preventDefault(); closeCart(); return; }
 
-    if (t.closest('#cartPreview')) {
-      ev.preventDefault();
-      if (!t.closest('#cartPreview').disabled) { openPreview(); }
+    if (t.closest('#cartOrder')) {
+      if (!keys().length) { ev.preventDefault(); }
       return;
     }
-    if (t.closest('#pvClose') || t.closest('#pvBackdrop')) { ev.preventDefault(); closePreview(); return; }
 
     if (t.closest('#cartClear')) {
       var clr = t.closest('#cartClear');
@@ -337,40 +317,39 @@
       }
       return;
     }
-
-    if (t.closest('#pvCopy')) { ev.preventDefault(); copyMessage(t.closest('#pvCopy')); return; }
   });
-
-  function copyMessage(btn) {
-    var text = message();
-    var done = function () {
-      var old = btn.textContent;
-      btn.textContent = 'اتنقلت ✓';
-      window.setTimeout(function () { btn.textContent = old; }, 1800);
-    };
-    var fallback = function () {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) {}
-      document.body.removeChild(ta);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else {
-      fallback();
-    }
-  }
 
   document.addEventListener('keydown', function (ev) {
-    if (ev.key !== 'Escape') { return; }
-    if (previewOpen()) { closePreview(); }
-    else if (cartOpen()) { closeCart(); }
+    if (ev.key === 'Escape' && cartOpen()) { closeCart(); }
   });
 
+  /* ---------- reveal on scroll, with a hard fallback ---------- */
+
+  function initReveal() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (!els.length) { return; }
+    var show = function (el) { el.classList.add('is-in'); };
+
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(show);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+
+    els.forEach(function (el) { io.observe(el); });
+
+    // Nothing stays hidden: after a second, show whatever is still waiting.
+    window.setTimeout(function () {
+      els.forEach(function (el) {
+        if (!el.classList.contains('is-in')) { show(el); io.unobserve(el); }
+      });
+    }, 1000);
+  }
+
   paint();
+  initReveal();
 })();
