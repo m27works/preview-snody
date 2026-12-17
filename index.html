@@ -587,6 +587,12 @@ body{padding-block-start:var(--head-h)}
 .chips{top:var(--head-h)}
 section[id],article[id]{scroll-margin-top:calc(var(--head-h) + 64px)}
 
+/* ---------- cart drawer: last field must clear the sticky total bar ---------- */
+.cart-body{padding-block-end:30px;scroll-padding-block-end:30px}
+.order-form{margin-bottom:0}
+.cart-foot{position:relative;z-index:2}
+@media(min-width:900px){.cart-body{padding-block-end:34px}}
+
 /* display face is a system font now, so give those headings real weight */
 .sec-title,.cat-title,.cart-head h2,.step-n,.wordmark{font-weight:700}
 .cat-title{letter-spacing:-.2px}
