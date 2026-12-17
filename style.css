@@ -270,3 +270,9 @@ a{color:inherit}
   border-radius:10px;padding:7px 12px;display:inline-block;
 }
 .item-price,.step-n,.hero-facts{font-variant-numeric:tabular-nums}
+
+/* ---------- mobile header + anchor offset ---------- */
+@media(max-width:639px){
+  .head-cta{display:none}
+}
+section[id],article[id]{scroll-margin-top:calc(var(--ribbon-h) + var(--head-h) + 14px)}
