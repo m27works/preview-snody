@@ -525,6 +525,36 @@ body.cart-open .cart{transform:none;visibility:visible}
 .cart-order{width:100%;justify-content:center;font-size:15px;padding-block:13px;text-decoration:none}
 .cart-order.is-disabled{opacity:.45;pointer-events:none}
 
+/* ---------- customer details form ---------- */
+.order-form{margin:4px 0 18px;padding-top:6px;border-top:1px solid var(--line)}
+.of-title{margin:14px 0 10px;font-size:15px;font-weight:700;color:var(--cocoa)}
+.field{margin-bottom:12px}
+.field label,.flabel{display:block;font-size:12.5px;font-weight:600;color:var(--cocoa);margin-bottom:6px}
+.field label i{font-style:normal;font-weight:400;color:var(--muted)}
+.field input,.field textarea{
+  width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+  background:#fff;border:1px solid rgba(58,36,23,.22);border-radius:12px;
+  padding:13px 14px;line-height:1.4;-webkit-appearance:none;appearance:none;
+}
+.field textarea{resize:vertical;min-height:58px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,70,.18)}
+.field.has-err input,.field.has-err textarea{border-color:#B23A2B;background:#FFF6F4}
+.err{display:none;margin-top:5px;font-size:11.8px;font-weight:600;color:#B23A2B}
+.field.has-err .err{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg-btn{
+  font-family:inherit;font-size:13.5px;font-weight:600;padding:11px 8px;border-radius:12px;
+  border:1px solid rgba(58,36,23,.2);background:#fff;color:var(--muted);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.seg-btn.is-on{background:var(--cocoa);border-color:var(--cocoa);color:#fff}
+.addr-fields.is-hidden{display:none}
+.of-hint{margin:6px 0 0;font-size:12px;color:#B23A2B;font-weight:600}
+.of-hint:empty{display:none}
+@media(min-width:900px){ .field input,.field textarea{font-size:14.5px;padding:11px 12px} }
+.field input[dir="ltr"]{text-align:right}
+
 /* display face is a system font now, so give those headings real weight */
 .sec-title,.cat-title,.cart-head h2,.step-n,.wordmark{font-weight:700}
 .cat-title{letter-spacing:-.2px}
@@ -1209,7 +1239,50 @@ body.cart-open .cart{transform:none;visibility:visible}
     <h2>سلة الطلب</h2>
     <button class="cart-close" type="button" id="cartClose" aria-label="اقفل السلة">×</button>
   </header>
-  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-body">
+    <div id="cartLines"></div>
+
+    <form class="order-form" id="orderForm" novalidate autocomplete="on">
+      <h3 class="of-title">بيانات الطلب</h3>
+
+      <div class="field">
+        <label for="cName">الاسم بالكامل</label>
+        <input id="cName" name="name" type="text" autocomplete="name" placeholder="اسمك" required>
+        <span class="err" data-err="name"></span>
+      </div>
+
+      <div class="field">
+        <label for="cPhone">رقم الموبايل</label>
+        <input id="cPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel"
+               placeholder="01xxxxxxxxx" maxlength="11" required>
+        <span class="err" data-err="phone"></span>
+      </div>
+
+      <div class="addr-fields">
+        <div class="field">
+          <label for="cArea">المنطقة / الشارع</label>
+          <input id="cArea" type="text" autocomplete="street-address" placeholder="مثال: سموحة، شارع فوزي معاذ">
+          <span class="err" data-err="area"></span>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="cBuilding">رقم العمارة</label>
+            <input id="cBuilding" type="text" inputmode="numeric" dir="ltr" placeholder="12">
+            <span class="err" data-err="building"></span>
+          </div>
+          <div class="field">
+            <label for="cFloor">الدور / الشقة <i>(اختياري)</i></label>
+            <input id="cFloor" type="text" dir="ltr" placeholder="3 - 5">
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cNotes">ملاحظات على الطلب</label>
+        <textarea id="cNotes" rows="3" placeholder="شكل التورتة، الكتابة على الكيك، وقت التوصيل…"></textarea>
+      </div>
+    </form>
+  </div>
   <footer class="cart-foot">
     <div class="cart-total">
       <span>الإجمالي</span>
@@ -1290,6 +1363,31 @@ body.cart-open .cart{transform:none;visibility:visible}
 
   var state = load();
 
+  /* ---------- customer details ---------- */
+
+  var CKEY = 'snody-customer-v1';
+  var cust = loadCustomer();
+
+  function loadCustomer() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(CKEY); } catch (e) { raw = null; }
+    var c = { name: '', phone: '', mode: 'delivery', area: '', building: '', floor: '', notes: '' };
+    if (raw) {
+      try {
+        var p = JSON.parse(raw) || {};
+        for (var k in c) {
+          if (typeof p[k] === 'string') { c[k] = p[k]; }
+        }
+        if (p.mode === 'pickup' || p.mode === 'delivery') { c.mode = p.mode; }
+      } catch (e) {}
+    }
+    return c;
+  }
+
+  function saveCustomer() {
+    try { window.localStorage.setItem(CKEY, JSON.stringify(cust)); } catch (e) {}
+  }
+
   function load() {
     var raw = null;
     try { raw = window.localStorage.getItem(KEY); } catch (e) { raw = null; }
@@ -1326,9 +1424,22 @@ body.cart-open .cart{transform:none;visibility:visible}
     return it.name + (label ? ' — ' + label : '');
   }
 
+  function addressLine() {
+    var parts = [];
+    if (cust.area) { parts.push(cust.area); }
+    if (cust.building) { parts.push('عمارة ' + cust.building); }
+    if (cust.floor) { parts.push('دور/شقة ' + cust.floor); }
+    return parts.join(' · ');
+  }
+
   function message() {
     var list = keys();
     var out = ['طلب من صفحة SNODY', ''];
+    out.push('الاسم: ' + cust.name);
+    out.push('الموبايل: ' + cust.phone);
+    out.push('العنوان: ' + addressLine());
+    if (cust.notes) { out.push('ملاحظات: ' + cust.notes); }
+    out.push('');
     list.forEach(function (k) {
       var p = parseKey(k);
       out.push(state[k] + ' × ' + p.item.name + (p.label ? ' (' + p.label + ')' : '') +
@@ -1380,9 +1491,8 @@ body.cart-open .cart{transform:none;visibility:visible}
   }
 
   function paintCart() {
-    var body = document.getElementById('cartBody');
+    var body = document.getElementById('cartLines');
     var totalEl = document.getElementById('cartTotal');
-    var send = document.getElementById('cartOrder');
     var clear = document.getElementById('cartClear');
     if (!body) { return; }
 
@@ -1416,17 +1526,62 @@ body.cart-open .cart{transform:none;visibility:visible}
     }
 
     if (totalEl) { totalEl.textContent = total(); }
-    if (send) {
-      var empty = list.length === 0;
-      send.setAttribute('aria-disabled', empty ? 'true' : 'false');
-      send.classList.toggle('is-disabled', empty);
-      send.setAttribute('href', empty ? '#' : waHref());
-    }
+    var form = document.getElementById('orderForm');
+    if (form) { form.style.display = list.length ? '' : 'none'; }
+    syncSend();
     if (clear) {
       clear.hidden = list.length === 0;
       clear.textContent = 'مسح السلة';
       clear.removeAttribute('data-armed');
     }
+  }
+
+  function syncSend() {
+    var send = document.getElementById('cartOrder');
+    if (!send) { return; }
+    var empty = keys().length === 0;
+    send.setAttribute('aria-disabled', empty ? 'true' : 'false');
+    send.classList.toggle('is-disabled', empty);
+    send.setAttribute('href', empty ? '#' : waHref());
+  }
+
+  function setErr(field, msg) {
+    var e = document.querySelector('[data-err="' + field + '"]');
+    if (!e) { return; }
+    var wrap = e.parentNode;
+    if (msg) { e.textContent = msg; wrap.className += ' has-err'; }
+    else { e.textContent = ''; wrap.className = wrap.className.replace(/\s*has-err/g, ''); }
+  }
+
+  var FIELDS = { name: 'cName', phone: 'cPhone', area: 'cArea', building: 'cBuilding' };
+
+  function validate() {
+    var errs = [];
+    if (cust.name.replace(/\s/g, '').length < 2) { errs.push(['name', 'اكتب الاسم']); }
+    if (!/^01[0-9]{9}$/.test(cust.phone)) { errs.push(['phone', 'اكتب رقم موبايل صح: 11 رقم ويبدأ بـ01']); }
+    if (!cust.area.replace(/\s/g, '')) { errs.push(['area', 'اكتب المنطقة والشارع']); }
+    if (!cust.building.replace(/\s/g, '')) { errs.push(['building', 'اكتب رقم العمارة']); }
+    for (var f in FIELDS) { setErr(f, ''); }
+    errs.forEach(function (e) { setErr(e[0], e[1]); });
+    return errs;
+  }
+
+  function initForm() {
+    var map = [['cName', 'name'], ['cPhone', 'phone'], ['cArea', 'area'], ['cBuilding', 'building'], ['cFloor', 'floor'], ['cNotes', 'notes']];
+    map.forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (!el) { return; }
+      el.value = cust[pair[1]] || '';
+      el.addEventListener('input', function () {
+        var v = el.value;
+        if (pair[1] === 'phone') { v = v.replace(/[^0-9]/g, '').slice(0, 11); }
+        cust[pair[1]] = v;
+        if (el.value !== v) { el.value = v; }
+        saveCustomer();
+        setErr(pair[1], '');
+        syncSend();
+      });
+    });
   }
 
   function paint() {
@@ -1529,7 +1684,17 @@ body.cart-open .cart{transform:none;visibility:visible}
     if (closestEl(t, '#cartClose') || closestEl(t, '#cartBackdrop')) { ev.preventDefault(); closeCart(); return; }
 
     if (closestEl(t, '#cartOrder')) {
-      if (!keys().length) { ev.preventDefault(); }
+      if (!keys().length) { ev.preventDefault(); return; }
+      var errs = validate();
+      if (errs.length) {
+        ev.preventDefault();
+        var first = document.getElementById(FIELDS[errs[0][0]]);
+        if (first) {
+          if (first.scrollIntoView) { first.scrollIntoView({ block: 'center' }); }
+          first.focus();
+        }
+        return;
+      }
       return;
     }
 
@@ -1557,6 +1722,7 @@ body.cart-open .cart{transform:none;visibility:visible}
     if (ev.key === 'Escape' && cartOpen()) { closeCart(); }
   });
 
+  initForm();
   paint();
 
   } catch (err) {
