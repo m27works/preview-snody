@@ -555,6 +555,38 @@ body.cart-open .cart{transform:none;visibility:visible}
 @media(min-width:900px){ .field input,.field textarea{font-size:14.5px;padding:11px 12px} }
 .field input[dir="ltr"]{text-align:right}
 
+/* ============================================================
+   Header: one solid bar, fixed height, no motion, no overlap.
+   ============================================================ */
+:root{--head-h:64px}
+.site-head{
+  position:fixed;inset-block-start:0;inset-inline:0;
+  height:var(--head-h);
+  background:var(--cocoa-2);
+  border-bottom:1px solid rgba(255,255,255,.10);
+  box-shadow:0 14px 30px -24px rgba(20,10,5,.95);
+  transition:none;
+  backdrop-filter:none;
+}
+body{padding-block-start:var(--head-h)}
+/* the old scroll state is gone: no shrinking, no colour swap */
+.site-head.is-stuck{background:var(--cocoa-2);backdrop-filter:none;box-shadow:0 14px 30px -24px rgba(20,10,5,.95)}
+.site-head.is-stuck .brand,
+.site-head.is-stuck .brand-name{color:#fff}
+.site-head.is-stuck .brand-sub{color:rgba(255,255,255,.72);opacity:1}
+.site-head.is-stuck .nav a{color:rgba(255,255,255,.85)}
+.site-head.is-stuck .nav a::after{background:var(--gold-2)}
+.site-head.is-stuck .cart-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.site-head.is-stuck .cart-count{box-shadow:0 0 0 2px rgba(42,26,18,.55)}
+
+/* hero no longer has to clear a floating header */
+.hero{padding-block:28px 46px}
+@media(min-width:900px){.hero{padding-block:56px 60px}}
+
+/* chips sit exactly under the header */
+.chips{top:var(--head-h)}
+section[id],article[id]{scroll-margin-top:calc(var(--head-h) + 64px)}
+
 /* display face is a system font now, so give those headings real weight */
 .sec-title,.cat-title,.cart-head h2,.step-n,.wordmark{font-weight:700}
 .cat-title{letter-spacing:-.2px}
