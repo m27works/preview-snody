@@ -1611,25 +1611,20 @@ body.cart-open .cart{transform:none}
 /* v33: collapse the panel stage when every section card is closed */
 .cat-stage.no-open{display:none}
 
-/* ===== v34: language switch + LTR layout ===== */
-.lang-btn{
-  display:inline-flex;align-items:center;justify-content:center;flex:none;
-  min-width:42px;height:38px;padding:0 10px;border-radius:999px;
-  background:#FFFFFF;border:1px solid rgba(73,43,32,.18);color:#492B20;
-  font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.04em;cursor:pointer;
-  box-shadow:0 2px 8px -4px rgba(73,43,32,.35);
+/* ===== v34: language switch in the nav row + LTR layout ===== */
+.nav-bar .nav-lang{
+  flex:none;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.2;
+  color:var(--berry-ink);background:transparent;border:0;padding:4px 0 4px 0;
+  margin:0;cursor:pointer;white-space:nowrap;text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;position:relative;
 }
-.lang-btn:hover{background:#FDF0E3}
-.lang-btn:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
-.head-inner .lang-btn{order:6}
-.head-inner .cart-btn{order:5}
-@media(max-width:899px){.head-inner .lang-btn{display:none}}
-.sheet-lang{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 12px;border-radius:14px;background:#FFFFFF;
-  border:1px solid rgba(73,43,32,.1);font-size:13px;font-weight:600;color:#492B20;
+.nav-bar .nav-lang::after{
+  content:"";position:absolute;inset-inline:0;inset-block-end:0;height:2px;
+  background:var(--berry);opacity:.55;border-radius:2px;
 }
-@media(min-width:900px){.sheet-lang{display:none}}
+.nav-bar .nav-lang:hover{color:var(--berry)}
+.nav-bar .nav-lang:hover::after{opacity:1}
+.nav-bar .nav-lang:focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:4px}
 
 html[dir="ltr"] .cat-head{text-align:left}
 html[dir="ltr"] .field input[dir="ltr"]{text-align:left}
@@ -1661,7 +1656,6 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
       <input id="searchInput" type="search" placeholder="ابحث عن منتج…" aria-label="ابحث عن منتج">
     </label>
-    <button class="lang-btn" type="button" id="langBtn" aria-label="Switch to English" title="English">EN</button>
     <button class="cart-btn" type="button" id="cartBtn" aria-label="افتح الطلب">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h-2a1 1 0 0 0 0 2h1.2l2.1 8.4A3 3 0 0 0 11.2 16h7.3a3 3 0 0 0 2.9-2.3l1.4-5.4a1 1 0 0 0-1-1.3H8.3L7.9 5.6A2 2 0 0 0 7 4Zm1.9 6h11.3l-1.1 4.2a1 1 0 0 1-1 .8h-7.3a1 1 0 0 1-1-.7L8.9 10ZM10 18a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 10 18Zm8 0a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 18 18Z"/></svg>
       <span class="cart-count" id="cartCount" aria-live="polite">0</span>
@@ -1671,8 +1665,8 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
         <a href="#top">الرئيسية</a>
         <a href="#cats">الأقسام</a>
         <a href="#cat-offers">العروض</a>
-        <a href="#menu">التشكيلة</a>
         <a href="#how">الطلب</a>
+        <button class="nav-lang lang-btn" type="button" id="langBtn" aria-label="Switch to English" title="English">EN</button>
   </nav>
 </header>
 
@@ -2659,10 +2653,6 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
   <div class="sheet-head">
     <span class="sheet-title">الأقسام</span>
     <button class="sheet-close" type="button" id="sheetClose" aria-label="اقفل القائمة">×</button>
-  </div>
-  <div class="sheet-lang">
-    <span>اللغة</span>
-    <button class="lang-btn" type="button" id="langBtnM" aria-label="Switch to English" title="English">EN</button>
   </div>
   <nav class="sheet-nav" aria-label="روابط الصفحة">
     <a href="#top">الرئيسية</a>
