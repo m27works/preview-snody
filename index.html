@@ -1480,6 +1480,13 @@ section[id],article[id]{scroll-margin-top:calc(var(--head-h) + 56px)}
 /* v21: offer card sits tight under its list (no dead space inside the card) */
 .off-item.item{margin-top:10px;padding-top:10px}
 
+/* v22: mobile section head — chevron next to the name, not stranded */
+@media(max-width:899px){
+  .cat-head{justify-content:flex-start}
+  .cat-head-main{flex:0 1 auto}
+  .cat-chev{margin-inline-start:8px}
+}
+
 </style>
 </head>
 <body>
@@ -2770,8 +2777,8 @@ section[id],article[id]{scroll-margin-top:calc(var(--head-h) + 56px)}
     out.push('');
     list.forEach(function (k) {
       var p = parseKey(k);
-      out.push(state[k] + ' × ' + p.item.name + (p.label ? ' (' + p.label + ')' : '') +
-        ' — ' + (p.price * state[k]) + ' ج.م');
+      out.push(state[k] + ' × ' + p.item.name + (p.label ? ' · ' + p.label : '') +
+        ' · ' + (p.price * state[k]) + ' ج.م');
     });
     out.push('');
     out.push('الإجمالي: ' + total() + ' ج.م');
@@ -2838,9 +2845,9 @@ section[id],article[id]{scroll-margin-top:calc(var(--head-h) + 56px)}
         var p = parseKey(k);
         html +=
           '<li class="cart-line" data-key="' + k + '">' +
-          '<div class="cl-txt"><span class="cl-name">' + p.item.name +
-          (p.label ? ' <em class="cl-var">' + p.label + '</em>' : '') + '</span>' +
-          '<span class="cl-meta">' + p.price + ' ج.م' + (p.item.note ? ' · ' + p.item.note : '') + '</span></div>' +
+          '<div class="cl-txt"><span class="cl-name">' + p.item.name + '</span>' +
+          '<span class="cl-meta">' + (p.label ? p.label + ' · ' : '') + p.price + ' ج.م' +
+          (!p.label && p.item.note ? ' · ' + p.item.note : '') + '</span></div>' +
           '<div class="stepper cl-step">' +
           '<button class="st-btn" type="button" data-kinc="' + k + '" aria-label="زود كمية ' + lineLabel(p.id, p.label) + '">+</button>' +
           '<span class="st-qty">' + state[k] + '</span>' +
