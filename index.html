@@ -2617,7 +2617,7 @@ body.cart-open .cart{transform:none}
 
 <button class="fab" type="button" id="fab" aria-label="افتح الطلب">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h-2a1 1 0 0 0 0 2h1.2l2.1 8.4A3 3 0 0 0 11.2 16h7.3a3 3 0 0 0 2.9-2.3l1.4-5.4a1 1 0 0 0-1-1.3H8.3L7.9 5.6A2 2 0 0 0 7 4Zm1.9 6h11.3l-1.1 4.2a1 1 0 0 1-1 .8h-7.3a1 1 0 0 1-1-.7L8.9 10ZM10 18a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 10 18Zm8 0a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 18 18Z"/></svg>
-  <span class="fab-label" id="fabLabel">الطلب فاضي</span>
+  <span class="fab-label" id="fabLabel">اطلب الآن</span>
 </button>
 
 <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
@@ -2902,7 +2902,7 @@ body.cart-open .cart{transform:none}
     var label = document.getElementById('fabLabel');
     if (c) { c.textContent = n; c.classList.toggle('is-zero', n === 0); }
     if (fab) { fab.classList.toggle('has-items', n > 0); }
-    if (label) { label.textContent = n === 0 ? 'الطلب فاضي' : 'الطلب · ' + n + ' قطعة'; }
+    if (label) { label.textContent = n === 0 ? 'اطلب الآن' : 'الطلب · ' + n + ' قطعة'; }
   }
 
   function paintCart() {
