@@ -6,7 +6,6 @@
 
   var KEY = 'snody-cart-v1';
   var MAX_QTY = 99;
-  var WA = 'https://wa.me/?text=';
 
   /* ---------- catalog ---------- */
 
@@ -105,7 +104,22 @@
     return out.join('\n');
   }
 
-  function waHref() { return WA + encodeURIComponent(message()); }
+  var NOTICE = 'دي معاينة غير رسمية — الطلب بيتفعّل لما الموقع يبقى رسمي.';
+  var noticeTimer = null;
+  function showPreviewNotice() {
+    var el = document.getElementById('previewNotice');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'previewNotice';
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(92vw,440px);background:#2b1a12;color:#fff;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.65;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:9999;text-align:center;direction:rtl;opacity:0;pointer-events:none;transition:opacity .18s ease;font-family:inherit;';
+      document.body.appendChild(el);
+    }
+    el.textContent = NOTICE;
+    el.style.opacity = '1';
+    window.clearTimeout(noticeTimer);
+    noticeTimer = window.setTimeout(function () { el.style.opacity = '0'; }, 4600);
+  }
 
   /* ---------- paint ---------- */
 
@@ -295,7 +309,8 @@
     if (t.closest('#cartClose') || t.closest('#cartBackdrop')) { ev.preventDefault(); closeCart(); return; }
 
     if (t.closest('#cartOrder')) {
-      if (!keys().length) { ev.preventDefault(); }
+      ev.preventDefault();
+      if (keys().length) { showPreviewNotice(); }
       return;
     }
 

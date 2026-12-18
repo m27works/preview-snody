@@ -1698,7 +1698,7 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
     <div class="wrap menu-head">
       <span class="eyebrow">التشكيلة</span>
       <h2 class="sec-title">اختار وحط في السلة</h2>
-      <p class="sec-lead">اضغط «أضف» على أي صنف، والطلب بيفضل محفوظ لو قفلت الصفحة. لما تخلص، ابعت الطلب كله في رسالة واحدة على واتساب.</p>
+      <p class="sec-lead">اضغط «أضف» على أي صنف، والطلب بيفضل محفوظ لو قفلت الصفحة. لما تخلص، راجع الطلب كله في السلة.</p>
       <p class="search-empty" id="searchEmpty" hidden>مفيش نتيجة، جرّب كلمة تانية.</p>
     </div>
 
@@ -2580,7 +2580,7 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
       <ol class="steps">
         <li><span class="step-n">١</span><h3>حط في السلة</h3><p>اختار الأصناف والكميات، والطلب بيتحفظ على جهازك.</p></li>
         <li><span class="step-n">٢</span><h3>راجع الطلب</h3><p>الطلب بيجمع الإجمالي التقديري لكل الأصناف.</p></li>
-        <li><span class="step-n">٣</span><h3>ابعت الطلب</h3><p>زرار واحد يفتح واتساب والرسالة فيها الطلب كله جاهز.</p></li>
+        <li><span class="step-n">٣</span><h3>ابعت الطلب</h3><p>زرار واحد بيجمع الطلب كله ويراجع الإجمالي قبل الإرسال.</p></li>
       </ol>
     </div>
   </section>
@@ -2599,8 +2599,8 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
       </div>
       <div class="perk">
         <span class="perk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3.1-6.3"/><path d="M20.5 4v4.5H16"/><path d="M9 10h6M9 13.5h4"/></svg></span>
-        <b>طلب على واتساب</b>
-        <span>رسالة واحدة فيها الطلب</span>
+        <b>طلب من الصفحة</b>
+        <span>السلة بتجمع الطلب كله</span>
       </div>
       <div class="perk">
         <span class="perk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h16v10H4z"/><path d="M2.5 9.5 12 4l9.5 5.5"/><path d="M12 9.5v10"/></svg></span>
@@ -2634,8 +2634,7 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
       <div class="foot-contact">
         <b>التواصل</b>
         <p class="foot-phone">للاستفسار والطلبات</p>
-        <p class="foot-num"><span class="phone-plain" dir="ltr">01278994320</span></p>
-        <p>الطلب من الصفحة بيتجمع هنا وبيتبعت رسالة واحدة على واتساب.</p>
+        <p>دي معاينة غير رسمية — الطلب بيتفعّل لما الموقع يبقى رسمي.</p>
         <p class="foot-fine">الأسعار بالجنيه المصري.</p>
       </div>
     </div>
@@ -2701,7 +2700,7 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
       <div class="addr-fields">
         <div class="field">
           <label for="cArea">المنطقة / الشارع</label>
-          <input id="cArea" type="text" autocomplete="street-address" placeholder="مثال: سموحة، شارع فوزي معاذ">
+          <input id="cArea" type="text" autocomplete="street-address" placeholder="مثال: المنطقة والشارع">
           <span class="err" data-err="area"></span>
         </div>
         <div class="row2">
@@ -2728,7 +2727,7 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
       <span>الإجمالي</span>
       <span class="cart-total-num"><b id="cartTotal">0</b> <i>ج.م</i></span>
     </div>
-    <a class="btn btn-solid cart-order" id="cartOrder" href="https://wa.me/?text=" target="_blank" rel="noopener">أرسل الطلب على واتساب</a>
+    <a class="btn btn-solid cart-order" id="cartOrder" href="#" role="button">أرسل الطلب على واتساب</a>
     <button class="cart-clear" type="button" id="cartClear">مسح الطلب</button>
   </footer>
 </aside>
@@ -2855,7 +2854,7 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
 
     /* ---- menu head ---- */
     "اختار وحط في السلة": "Pick and add to your cart",
-    "اضغط «أضف» على أي صنف، والطلب بيفضل محفوظ لو قفلت الصفحة. لما تخلص، ابعت الطلب كله في رسالة واحدة على واتساب.": "Tap &ldquo;Add&rdquo; on any item and your order stays saved even if you close the page. When you are done, send the whole order in one WhatsApp message.",
+    "اضغط «أضف» على أي صنف، والطلب بيفضل محفوظ لو قفلت الصفحة. لما تخلص، راجع الطلب كله في السلة.": "Tap &ldquo;Add&rdquo; on any item and your order stays saved even if you close the page. When you are done, review the whole order in the cart.",
     "مفيش نتيجة، جرّب كلمة تانية.": "No results &mdash; try another word.",
     "مفيش نتيجة في القسم ده.": "No results in this section.",
     "أضف للسلة ·": "Add ·",
@@ -2869,15 +2868,15 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
     "راجع الطلب": "Review your order",
     "الطلب بيجمع الإجمالي التقديري لكل الأصناف.": "We total up every item for you.",
     "ابعت الطلب": "Send your order",
-    "زرار واحد يفتح واتساب والرسالة فيها الطلب كله جاهز.": "One tap opens WhatsApp with the whole order ready.",
+    "زرار واحد بيجمع الطلب كله ويراجع الإجمالي قبل الإرسال.": "One tap collects the whole order and checks the total before you send.",
 
     /* ---- perks ---- */
     "تحضير يومي طازة": "Baked fresh daily",
     "بيتعمل يوم بيوم": "Made every morning",
     "توصيل لحد البيت": "Home delivery",
     "الطلب كله على العنوان": "Your whole order to your door",
-    "طلب على واتساب": "Order on WhatsApp",
-    "رسالة واحدة فيها الطلب": "One message, the whole order",
+    "طلب من الصفحة": "Order from the page",
+    "السلة بتجمع الطلب كله": "The cart keeps the whole order",
     "بوكسات هدايا": "Gift boxes",
     "علب جاهزة للتقديم": "Boxes ready to serve",
 
@@ -2887,6 +2886,7 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
     "للاستفسار والطلبات": "For questions and orders",
     "الطلب من الصفحة بيتجمع هنا وبيتبعت رسالة واحدة على واتساب.": "Orders are put together here and sent as one WhatsApp message.",
     "الأسعار بالجنيه المصري.": "Prices in Egyptian pounds.",
+    "دي معاينة غير رسمية — الطلب بيتفعّل لما الموقع يبقى رسمي.": "Unofficial preview &mdash; ordering turns on once the site is official.",
 
     /* ---- cart ---- */
     "طلبك": "Your order",
@@ -2895,7 +2895,7 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
     "اسمك": "Your name",
     "رقم الموبايل": "Mobile number",
     "المنطقة / الشارع": "Area / street",
-    "مثال: سموحة، شارع فوزي معاذ": "e.g. Smouha, Fawzy Moaz St.",
+    "مثال: المنطقة والشارع": "e.g. area and street",
     "رقم العمارة": "Building no.",
     "الدور / الشقة": "Floor / flat",
     "(اختياري)": "(optional)",
@@ -3098,7 +3098,6 @@ var T = window.T || function (x) { return x; };
 
   var KEY = 'snody-cart-v1';
   var MAX_QTY = 99;
-  var WA = 'https://wa.me/?text=';
 
   /* ---------- catalog ---------- */
 
@@ -3237,7 +3236,22 @@ var T = window.T || function (x) { return x; };
     return out.join('\n');
   }
 
-  function waHref() { return WA + encodeURIComponent(message()); }
+  var NOTICE = 'دي معاينة غير رسمية — الطلب بيتفعّل لما الموقع يبقى رسمي.';
+  var noticeTimer = null;
+  function showPreviewNotice() {
+    var el = document.getElementById('previewNotice');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'previewNotice';
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(92vw,440px);background:#2b1a12;color:#fff;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.65;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:9999;text-align:center;direction:rtl;opacity:0;pointer-events:none;transition:opacity .18s ease;font-family:inherit;';
+      document.body.appendChild(el);
+    }
+    el.textContent = T(NOTICE);
+    el.style.opacity = '1';
+    window.clearTimeout(noticeTimer);
+    noticeTimer = window.setTimeout(function () { el.style.opacity = '0'; }, 4600);
+  }
 
   /* ---------- paint ---------- */
 
@@ -3338,7 +3352,7 @@ var T = window.T || function (x) { return x; };
     var empty = keys().length === 0;
     send.setAttribute('aria-disabled', empty ? 'true' : 'false');
     send.classList.toggle('is-disabled', empty);
-    send.setAttribute('href', empty ? '#' : waHref());
+    send.setAttribute('href', '#');
   }
 
   function setErr(field, msg) {
@@ -3491,6 +3505,8 @@ var T = window.T || function (x) { return x; };
         }
         return;
       }
+      ev.preventDefault();
+      showPreviewNotice();
       return;
     }
 
