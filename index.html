@@ -2743,7 +2743,352 @@ html[dir="ltr"] .sheet:not(.is-open){transform:translateX(104%)}
   </footer>
 </aside>
 
-<script src="i18n.js"></script>
+<script>
+/* SNODY — Arabic / English switch.
+   Arabic lives in the markup; this file swaps it for English on request.
+   No framework, ES5 only. If it fails, the page stays Arabic. */
+(function () {
+  var AR2EN = {
+    /* ---- sections ---- */
+    "سابليه وبتي فور": "Sabl&eacute; &amp; Petit Four",
+    "سابليه بونبون": "Sabl&eacute; Bonbon",
+    "تشيز كيك كريمي": "Creamy Cheesecake",
+    "بومبلوني ودوناتس": "Bomboloni &amp; Donuts",
+    "بوكسات هدايا": "Gift Boxes",
+    "طلبات المناسبات": "Occasions &amp; Trays",
+    "العروض والخصومات": "Offers &amp; Discounts",
+    "تشكيلة سابليه وبتي فور بالسمن الطبيعي، بتتقدم بالكيلو وبتتظبط في علب للتقديم أو الهدايا.": "Sabl&eacute; and petit four made with natural ghee &mdash; sold by the kilo, boxed for serving or gifting.",
+    "كرات سابليه محشية شوكولاتة ومكسرات، حجم صغير وطعم غني — بالكيلو أو في علبة هدية.": "Bite-size sabl&eacute; filled with chocolate and nuts &mdash; by the kilo or in a gift box.",
+    "قاعدة بسكويت وطبقة كريمي سميكة، بنكهات فواكه وبستاشيو ولوتس — تتقدم مقطعة وجاهزة.": "Biscuit base and a thick creamy layer, in fruit, pistachio and Lotus flavours &mdash; served sliced and ready.",
+    "بومبلوني مقلي طازة محشي نوتيلا ولوتس وكاسترد، ودوناتس مغطاة — بتتعمل يوم بيوم.": "Freshly fried bomboloni filled with Nutella, Lotus and custard, plus glazed donuts &mdash; made every day.",
+    "علب جاهزة للتقديم والهدايا، مقسمة من جوه وكل قطعة في كيسها — تتطلب بالاسم والكمية.": "Ready-to-serve gift boxes, divided inside with every piece wrapped &mdash; order by name and quantity.",
+    "تورتات كاملة وصواني بالكيلو للأفراح والسبوع والعزومات — الموعد والكمية بيتفقوا عليه قبل الطلب.": "Whole cakes and by-the-kilo trays for weddings and gatherings &mdash; we agree the date and quantity before the order.",
+
+    /* ---- items ---- */
+    "سابليه مشكل": "Assorted sabl&eacute;",
+    "بتي فور مشكل": "Assorted petit four",
+    "بتي فور بالمكسرات": "Petit four with nuts",
+    "سابليه بالتمر": "Date sabl&eacute;",
+    "علبة نص كيلو مشكلة": "Half-kilo assorted box",
+    "سابليه بونبون شوكولاتة": "Sabl&eacute; bonbon, chocolate",
+    "سابليه بونبون مكسرات": "Sabl&eacute; bonbon, nuts",
+    "نص كيلو مشكل": "Half-kilo assorted",
+    "علبة هدية 500 جم": "Gift box 500 g",
+    "قطعة بلاك بيري": "Blackberry slice",
+    "قطعة مانجو": "Mango slice",
+    "قطعة بستاشيو": "Pistachio slice",
+    "قطعة لوتس": "Lotus slice",
+    "قطعة شوكولاتة": "Chocolate slice",
+    "تشيز كيك كامل 24 سم": "Whole cheesecake 24 cm",
+    "بومبلوني نوتيلا": "Nutella bomboloni",
+    "بومبلوني لوتس": "Lotus bomboloni",
+    "بومبلوني كاسترد": "Custard bomboloni",
+    "دوناتس سكر": "Sugar donut",
+    "دوناتس شوكولاتة": "Chocolate donut",
+    "بوكس مشكل 6 قطع": "Assorted box, 6 pcs",
+    "بوكس هدية صغير 250 جم": "Small gift box 250 g",
+    "بوكس سابليه وبتي فور 500 جم": "Sabl&eacute; &amp; petit four box 500 g",
+    "بوكس بونبون هدية 500 جم": "Bonbon gift box 500 g",
+    "بوكس مشكل كبير 1.5 كجم": "Large assorted box 1.5 kg",
+    "تشيز كيك كامل 28 سم": "Whole cheesecake 28 cm",
+    "تشيز كيك ميني 12 قطعة": "Mini cheesecake, 12 pcs",
+    "صينية بتي فور 2 كجم": "Petit four tray 2 kg",
+    "صينية سابليه 2 كجم": "Sabl&eacute; tray 2 kg",
+    "صينية مشكلة 3 كجم": "Assorted tray 3 kg",
+
+    /* ---- notes, weights, units ---- */
+    "بالكيلو": "per kilo",
+    "علبة": "box",
+    "قطعة": "piece",
+    "بوكس": "box",
+    "تورتة": "cake",
+    "صينية": "tray",
+    "عرض": "offer",
+    "نص كيلو": "&frac12; kilo",
+    "كيلو": "1 kilo",
+    "ج.م": "EGP",
+    "قبل": "was",
+
+    /* ---- offers ---- */
+    "عرض ١": "Offer 1",
+    "عرض ٢": "Offer 2",
+    "عرض ٣": "Offer 3",
+    "عرض ٤": "Offer 4",
+    "عرض ١ — ¼ مشكل + ٣ دوناتس + فلان أو تشيز كيك": "Offer 1 &mdash; ¼ assorted + 3 donuts + flan or cheesecake",
+    "عرض ٢ — ¼ مشكل بريميوم + ٣ دوناتس + فلان أو تشيز كيك": "Offer 2 &mdash; ¼ premium assorted + 3 donuts + flan or cheesecake",
+    "عرض ٣ — ½ سابليه + بتي فور + بونبون + فلان أو تشيز كيك": "Offer 3 &mdash; ½ sabl&eacute; + petit four + bonbons + flan or cheesecake",
+    "عرض ٤ — ½ سابليه + بتي فور + بونبون + فلان أو تشيز كيك": "Offer 4 &mdash; ½ sabl&eacute; + petit four + bonbons + flan or cheesecake",
+    "¼ مشكل (٩ قطع)": "¼ assorted (9 pcs)",
+    "¼ مشكل بريميوم": "¼ premium assorted",
+    "٣ دوناتس": "3 donuts",
+    "فلان أو تشيز كيك": "Flan or cheesecake",
+    "½ سابليه + بتي فور": "½ sabl&eacute; + petit four",
+    "بونبون": "Bonbons",
+    "شهر عيد ميلاد SNODY": "SNODY Birthday Month",
+    "عروض خاصة · كميات محدودة": "Special offers &middot; limited quantities",
+    "خصم": "off",
+    "حتى": "up to",
+    "افتح الكل": "Open all",
+    "اقفل الكل": "Close all",
+
+    /* ---- header, nav ---- */
+    "الرئيسية": "Home",
+    "اللغة": "Language",
+    "الأقسام": "Sections",
+    "العروض": "Offers",
+    "التشكيلة": "Menu",
+    "الطلب": "Order",
+    "كل الأقسام": "All sections",
+    "إزاي الطلب؟": "How to order?",
+    "أقسام التشكيلة": "Menu sections",
+    "ابحث عن منتج…": "Search for a product…",
+    "افتح قائمة الأقسام": "Open the sections menu",
+    "اقفل القائمة": "Close the menu",
+    "روابط الصفحة": "Page links",
+    "أقسام الصفحة": "Page sections",
+    "الأقسام السابقة": "Previous sections",
+    "الأقسام التالية": "Next sections",
+    "افتح الطلب": "Open your order",
+    "اقفل الطلب": "Close your order",
+    "تشيز كيك SNODY": "SNODY cheesecake",
+    "مزايا الطلب من SNODY": "Ordering from SNODY",
+
+    /* ---- hero strip + trust bar ---- */
+    "سابليه": "Sabl&eacute;",
+    "بتي فور": "Petit four",
+    "تشيز كيك": "Cheesecake",
+    "بومبلوني": "Bomboloni",
+    "دوناتس": "Donuts",
+    "مخبوز النهاردة": "Baked today",
+    "بلا مواد حافظة": "No preservatives",
+    "توصيل لحد باب البيت": "Delivered to your door",
+
+    /* ---- menu head ---- */
+    "اختار وحط في الطلب": "Pick and add to your order",
+    "اضغط «أضف» على أي صنف، والطلب بيفضل محفوظ لو قفلت الصفحة. لما تخلص، ابعت الطلب كله في رسالة واحدة على واتساب.": "Tap &ldquo;Add&rdquo; on any item and your order stays saved even if you close the page. When you are done, send the whole order in one WhatsApp message.",
+    "مفيش نتيجة، جرّب كلمة تانية.": "No results &mdash; try another word.",
+    "مفيش نتيجة في القسم ده.": "No results in this section.",
+    "أضف للسلة ·": "Add ·",
+    "أضف للسلة": "Add",
+    "اختار الأصناف والكميات": "Pick items and quantities",
+
+    /* ---- how it works ---- */
+    "الطلب في ٣ خطوات": "Order in 3 steps",
+    "حط في الطلب": "Add to your order",
+    "اختار الأصناف والكميات، والطلب بيتحفظ على جهازك.": "Pick your items and quantities &mdash; your order is saved on your device.",
+    "راجع الطلب": "Review your order",
+    "الطلب بيجمع الإجمالي التقديري لكل الأصناف.": "We total up every item for you.",
+    "ابعت الطلب": "Send your order",
+    "زرار واحد يفتح واتساب والرسالة فيها الطلب كله جاهز.": "One tap opens WhatsApp with the whole order ready.",
+
+    /* ---- perks ---- */
+    "تحضير يومي طازة": "Baked fresh daily",
+    "بيتعمل يوم بيوم": "Made every morning",
+    "توصيل لحد البيت": "Home delivery",
+    "الطلب كله على العنوان": "Your whole order to your door",
+    "طلب على واتساب": "Order on WhatsApp",
+    "رسالة واحدة فيها الطلب": "One message, the whole order",
+    "بوكسات هدايا": "Gift boxes",
+    "علب جاهزة للتقديم": "Boxes ready to serve",
+
+    /* ---- footer ---- */
+    "حلويات طازة معمولة بعناية — سابليه وبتي فور، بونبون، تشيز كيك، بومبلوني ودوناتس، وبوكسات هدايا.": "Fresh pastries made with care &mdash; sabl&eacute; and petit four, bonbons, cheesecake, bomboloni and donuts, and gift boxes.",
+    "التواصل": "Contact",
+    "للاستفسار والطلبات": "For questions and orders",
+    "الطلب من الصفحة بيتجمع هنا وبيتبعت رسالة واحدة على واتساب.": "Orders are put together here and sent as one WhatsApp message.",
+    "الأسعار بالجنيه المصري.": "Prices in Egyptian pounds.",
+
+    /* ---- cart ---- */
+    "طلبك": "Your order",
+    "بيانات الطلب": "Order details",
+    "الاسم بالكامل": "Full name",
+    "اسمك": "Your name",
+    "رقم الموبايل": "Mobile number",
+    "المنطقة / الشارع": "Area / street",
+    "مثال: سموحة، شارع فوزي معاذ": "e.g. Smouha, Fawzy Moaz St.",
+    "رقم العمارة": "Building no.",
+    "الدور / الشقة": "Floor / flat",
+    "(اختياري)": "(optional)",
+    "ملاحظات على الطلب": "Order notes",
+    "شكل التورتة، الكتابة على الكيك، وقت التوصيل…": "Cake style, writing on the cake, delivery time…",
+    "الإجمالي": "Total",
+    "أرسل الطلب على واتساب": "Send order on WhatsApp",
+    "مسح الطلب": "Clear order",
+    "متأكد؟ اضغط تاني": "Sure? Tap again",
+    "الطلب فاضي": "Your order is empty",
+    "اختار من التشكيلة وحط الأصناف اللي عايزها.": "Pick the items you want from the menu.",
+    "شوف التشكيلة": "Browse the menu",
+    "اطلب الآن": "Order now",
+    "افتح الطلب": "Open your order",
+
+    /* ---- validation ---- */
+    "اكتب الاسم": "Enter your name",
+    "اكتب رقم موبايل صح: 11 رقم ويبدأ بـ01": "Enter a valid mobile: 11 digits starting with 01",
+    "اكتب المنطقة والشارع": "Enter your area and street",
+    "اكتب رقم العمارة": "Enter your building number",
+
+    /* ---- order message ---- */
+    "طلب من صفحة SNODY": "Order from the SNODY page",
+    "الاسم: ": "Name: ",
+    "الموبايل: ": "Mobile: ",
+    "العنوان: ": "Address: ",
+    "ملاحظات: ": "Notes: ",
+    "الإجمالي: ": "Total: ",
+    "عمارة ": "Building ",
+    "دور/شقة ": "Floor/flat ",
+
+    /* ---- numerals ---- */
+    "٠١": "01", "٠٢": "02", "٠٣": "03", "٠٤": "04", "٠٥": "05", "٠٦": "06",
+    "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6"
+  };
+
+  var KEY = 'snodyLang';
+  var lang = 'ar';
+  var dec = document.createElement('textarea');
+  function unesc(s) {
+    if (s.indexOf('&') === -1) { return s; }
+    dec.innerHTML = s;
+    return dec.value;
+  }
+  var PLAIN = {};
+  for (var k in AR2EN) { if (Object.prototype.hasOwnProperty.call(AR2EN, k)) { PLAIN[k] = unesc(AR2EN[k]); } }
+
+  var EN2AR = {};
+  for (var kk in PLAIN) { if (Object.prototype.hasOwnProperty.call(PLAIN, kk) && !EN2AR[PLAIN[kk]]) { EN2AR[PLAIN[kk]] = kk; } }
+
+  function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+
+  /* Arabic for an English string, or null. */
+  function ar(s) {
+    var key = clean(s);
+    return key && EN2AR[key] ? EN2AR[key] : null;
+  }
+
+  /* English for an Arabic string, or null. */
+  function en(s) {
+    var key = clean(s);
+    if (!key) { return null; }
+    if (Object.prototype.hasOwnProperty.call(PLAIN, key)) { return PLAIN[key]; }
+    var m = key.match(/^قبل (\d+)$/);
+    if (m) { return 'was ' + m[1]; }
+    m = key.match(/^حجم (.+)$/);
+    if (m) { return 'Size: ' + (en(m[1]) || m[1]); }
+    m = key.match(/^زود كمية (.+)$/);
+    if (m) { return 'Increase quantity: ' + (en(m[1]) || m[1]); }
+    m = key.match(/^قلل كمية (.+)$/);
+    if (m) { return 'Decrease quantity: ' + (en(m[1]) || m[1]); }
+    return null;
+  }
+
+  /* Translate one string for the current language. */
+  function t(s) {
+    if (lang !== 'en' || s == null) { return s; }
+    var e = en(s);
+    return e == null ? s : e;
+  }
+
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+
+  function walk(root) {
+    if (!root) { return; }
+    if (root.nodeType === 3) {
+      swapText(root);
+      return;
+    }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) { return; }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeType === 3) { swapText(n); }
+      else { swapAttrs(n); }
+    }
+  }
+
+  function swapText(n) {
+    var p = n.parentNode;
+    if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) { return; }
+    if (n.__ar == null) { n.__ar = n.nodeValue; }
+    var raw = n.__ar;
+    var key = clean(raw);
+    if (!key) { return; }
+    var e = en(key);
+    if (lang === 'en') {
+      if (e != null) { n.nodeValue = raw.replace(key, e); }
+    } else if (n.nodeValue !== raw) {
+      n.nodeValue = raw;
+    }
+  }
+
+  function swapAttrs(el) {
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i];
+      if (!el.hasAttribute || !el.hasAttribute(a)) { continue; }
+      var store = 'data-ar-' + a;
+      if (!el.hasAttribute(store)) { el.setAttribute(store, el.getAttribute(a)); }
+      var raw = el.getAttribute(store);
+      var e = en(raw);
+      if (lang === 'en' && e != null) { el.setAttribute(a, e); }
+      else if (lang !== 'en' && el.getAttribute(a) !== raw) { el.setAttribute(a, raw); }
+    }
+  }
+
+  function arrows() {
+    var p = document.getElementById('catPrev');
+    var n = document.getElementById('catNext');
+    if (p) { p.innerHTML = lang === 'en' ? '&#8592;' : '&#8594;'; }
+    if (n) { n.innerHTML = lang === 'en' ? '&#8594;' : '&#8592;'; }
+  }
+
+  function apply() {
+    var html = document.documentElement;
+    html.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+    html.setAttribute('lang', lang === 'en' ? 'en' : 'ar');
+    walk(document.body);
+    var title = document.querySelector('title');
+    if (title) {
+      if (title.__ar == null) { title.__ar = title.textContent; }
+      title.textContent = lang === 'en' ? 'SNODY Bakery & Confections — Fresh pastries' : title.__ar;
+    }
+    arrows();
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].textContent = lang === 'en' ? 'ع' : 'EN';
+      btns[i].setAttribute('aria-label', lang === 'en' ? 'Switch to Arabic' : 'Switch to English');
+      btns[i].setAttribute('title', lang === 'en' ? 'العربية' : 'English');
+    }
+    if (window.snodyPaint) { try { window.snodyPaint(); } catch (err) {} }
+  }
+
+  function set(l) {
+    lang = l === 'en' ? 'en' : 'ar';
+    try { localStorage.setItem(KEY, lang); } catch (err) {}
+    apply();
+  }
+
+  window.snodyI18n = { t: t, en: en, ar: ar, apply: apply, set: set, lang: function () { return lang; } };
+  window.T = t;
+
+  try {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (err) {}
+    if (saved === 'en') { lang = 'en'; }
+  } catch (err) {}
+
+  function boot() {
+    apply();
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { set(lang === 'en' ? 'ar' : 'en'); }, false);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, false);
+  } else {
+    boot();
+  }
+})();
+
+</script>
 <script>
 var T = window.T || function (x) { return x; };
 /* SNODY page — cart with size variants, and an order message sent through
