@@ -1607,6 +1607,9 @@ body.cart-open .cart{transform:none}
   #cat-panel-offers .off-grid{grid-template-columns:1fr 1fr;gap:14px}
 }
 
+/* v33: collapse the panel stage when every section card is closed */
+.cat-stage.no-open{display:none}
+
 </style>
 </head>
 <body>
@@ -3196,6 +3199,8 @@ var snodyAcc = (function () {
     if (!p) { return; }
     var h = head(cat);
     if (on) {
+      var st0 = document.getElementById('catStage');
+      if (st0) { st0.classList.remove('no-open'); }
       cat.classList.add('is-open');
       p.classList.add('is-open');
       if (h) { h.setAttribute('aria-expanded', 'true'); }
@@ -3221,7 +3226,16 @@ var snodyAcc = (function () {
     }
   }
 
+  function stageSync() {
+    var st = document.getElementById('catStage');
+    if (!st) { return; }
+    var any = false;
+    for (var i = 0; i < cats.length; i++) { if (isOpen(cats[i])) { any = true; } }
+    if (any) { st.classList.remove('no-open'); } else { st.classList.add('no-open'); }
+  }
+
   function sync() {
+    stageSync();
     if (!toggle) { return; }
     var anyClosed = false;
     for (var i = 0; i < cats.length; i++) { if (!isOpen(cats[i])) { anyClosed = true; } }
