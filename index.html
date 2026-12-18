@@ -1672,7 +1672,7 @@ body.cart-open .cart{transform:none}
       <span class="eyebrow">التشكيلة</span>
       <h2 class="sec-title">اختار وحط في الطلب</h2>
       <p class="sec-lead">اضغط «أضف» على أي صنف، والطلب بيفضل محفوظ لو قفلت الصفحة. لما تخلص، ابعت الطلب كله في رسالة واحدة على واتساب.</p>
-      <p class="search-empty" id="searchEmpty" hidden>مفيش نتائج مطابقة — جرّب كلمة تانية.</p>
+      <p class="search-empty" id="searchEmpty" hidden>مفيش نتيجة، جرّب كلمة تانية.</p>
     </div>
 
     <nav class="chips" aria-label="أقسام التشكيلة">
@@ -3329,50 +3329,84 @@ var snodyAcc = (function () {
   return { cats: cats, isOpen: isOpen, setOpen: setOpen, openAll: openAll, closeAll: closeAll, sync: sync };
 })();
 
-/* ---------- search + active nav link ---------- */
+/* ---------- search (Arabic-normalised) + active nav link ---------- */
 (function () {
   var input = document.getElementById('searchInput');
   var empty = document.getElementById('searchEmpty');
-  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
-  function norm(s) { return (s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  var cats = Array.prototype.slice.call(document.querySelectorAll('#catsWrap .cat'));
+  if (!cats.length) { return; }
+
+  var TASH = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200C\u200D]/g;
+
+  function normalize(s) {
+    s = String(s || '').replace(TASH, '');
+    s = s.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627');
+    s = s.replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647');
+    s = s.replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A').replace(/\u0621/g, '');
+    s = s.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 1632); });
+    s = s.replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 1776); });
+    return s.replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function compact(s) { return s.replace(/\s+/g, ''); }
+  function skel(s) { return s.replace(/[\u0627\u0648\u064A]/g, ''); }
+
+  function matches(name, q) {
+    if (!q) { return true; }
+    var n = normalize(name);
+    if (!n) { return false; }
+    if (n.indexOf(q) > -1) { return true; }
+    var c = compact(n), cq = compact(q);
+    if (cq && c.indexOf(cq) > -1) { return true; }
+    if (cq.length >= 3) {
+      var s1 = skel(c), s2 = skel(cq);
+      if (s2.length >= 3 && s1.indexOf(s2) > -1) { return true; }
+    }
+    return false;
+  }
+
+  function panelOf(cat) { return document.getElementById('cat-panel-' + cat.id.slice(4)); }
+
   function run() {
     if (!input) { return; }
-    var q = norm(input.value);
+    var q = normalize(input.value);
     var any = false;
     for (var i = 0; i < cats.length; i++) {
       var cat = cats[i];
-      var items = Array.prototype.slice.call(cat.querySelectorAll('.item'));
+      var panel = panelOf(cat);
+      var nameEl = cat.querySelector('.cat-head-name');
+      var catHit = !!(q && nameEl && matches(nameEl.textContent, q));
+      var items = panel ? Array.prototype.slice.call(panel.querySelectorAll('.item')) : [];
       var shown = 0;
       for (var j = 0; j < items.length; j++) {
         var it = items[j];
-        var name = norm(it.getAttribute('data-name'));
-        var hit = !q || name.indexOf(q) > -1;
+        var hit = !q || catHit || matches(it.getAttribute('data-name') || it.textContent, q);
         it.style.display = hit ? '' : 'none';
         if (hit) { shown++; }
       }
-      var note = cat.querySelector('.cat-empty');
-      if (!note) {
-        note = document.createElement('p');
-        note.className = 'cat-empty';
-        note.textContent = 'مفيش نتائج في القسم ده.';
-        var body = cat.querySelector('.cat-body') || cat;
-        body.appendChild(note);
-      }
-      note.style.display = (q && shown === 0) ? 'block' : 'none';
-      cat.style.display = (q && shown === 0) ? 'none' : '';
-      if (shown > 0) { any = true; }
+      var visible = !q || shown > 0 || catHit;
+      cat.style.display = visible ? '' : 'none';
+      if (panel) { panel.style.display = visible ? '' : 'none'; }
+      if (visible) { any = true; }
       if (window.snodyAcc) {
-        if (q && shown > 0) { window.snodyAcc.setOpen(cat, true, true); }
+        if (q && visible) { window.snodyAcc.setOpen(cat, true, true); }
         else if (!q) { window.snodyAcc.setOpen(cat, false, true); }
         window.snodyAcc.sync();
       }
     }
+    var stale = document.querySelectorAll('.cat-empty');
+    for (var k = 0; k < stale.length; k++) { stale[k].style.display = 'none'; }
+    if (!q && window.snodyAcc) {
+      window.snodyAcc.setOpen(cats[0], true, true);
+      window.snodyAcc.sync();
+    }
     if (empty) { empty.hidden = !(q && !any); }
   }
+
   if (input) {
     input.addEventListener('input', run);
     input.addEventListener('search', run);
     input.addEventListener('change', run);
+    input.addEventListener('keyup', run);
   }
 })();
 
